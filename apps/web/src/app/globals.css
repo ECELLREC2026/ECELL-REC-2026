@@ -2,138 +2,68 @@
 
 /* ------------------------------------------------------------------
    Design tokens — E-Cell REC
-   Colors, type scale, radii and easing live here. Utilities such as
-   `bg-iris`, `text-display`, `rounded-md` and `ease-out-expo` are
-   generated from these values by Tailwind CSS 4.
+   Solid colours only. Purple is an accent, used deliberately; the one
+   large purple surface is the home page statement section.
+   Spacing follows Tailwind's 4px scale — use whole steps only
+   (p-1 = 4px, p-2 = 8px …), never half steps such as p-1.5.
    ------------------------------------------------------------------ */
 
 @theme inline {
-  --font-sans: var(--font-display-family), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body-family), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-family), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-serif-family), ui-serif, Georgia, serif;
-  --font-mono: var(--font-mono-family), ui-monospace, SFMono-Regular, monospace;
 }
 
 @theme {
-  /* Neutrals — dark */
-  --color-ink: #0b0a10;
-  --color-charcoal: #14121b;
-  --color-graphite: #1f1c28;
-  --color-smoke: #353142;
+  /* Neutrals */
+  --color-paper: #faf8f5; /* warm white — default background */
+  --color-sand: #f0ece6; /* soft neutral — alternate sections */
+  --color-stone: #ddd8d0; /* placeholders, rules */
+  --color-charcoal: #1f1e22; /* dark sections */
+  --color-ink: #111013; /* text, primary buttons */
 
-  /* Neutrals — light */
-  --color-paper: #fbfaff;
-  --color-mist: #f2eff8;
-  --color-fog: #e2dcee;
+  /* Brand accent */
+  --color-iris: #5b3fd6; /* 6.6:1 on white */
+  --color-iris-dark: #4930b4;
+  --color-lavender: #c9bdfb; /* accent text on dark surfaces */
 
-  /* Brand */
-  --color-iris: #6a45ff;
-  --color-iris-deep: #4a2bd4;
-  --color-lavender: #c4b5fd;
-  --color-lilac: #ebe5ff;
-  --color-plum: #1b1233;
-
-  /* Text helpers (AA contrast on their intended surfaces) */
-  --color-muted: #625c70; /* on paper / mist */
-  --color-muted-dark: #a7a1b8; /* on ink / charcoal */
+  /* Supporting text (AA on their intended surfaces) */
+  --color-muted: #5e5a54; /* on paper / sand */
+  --color-muted-dark: #a9a59f; /* on charcoal / ink */
 
   /* Type scale — fluid */
-  --text-mega: clamp(3.75rem, 15vw, 15rem);
-  --text-mega--line-height: 0.84;
-  --text-display: clamp(3rem, 8.5vw, 8rem);
-  --text-display--line-height: 0.9;
-  --text-title: clamp(2.25rem, 5vw, 4.5rem);
-  --text-title--line-height: 0.98;
+  --text-mega: clamp(3rem, 10vw, 10rem);
+  --text-mega--line-height: 0.92;
+  --text-display: clamp(2.75rem, 7vw, 6.5rem);
+  --text-display--line-height: 0.96;
+  --text-title: clamp(2rem, 4.4vw, 4rem);
+  --text-title--line-height: 1;
   --text-heading: clamp(1.5rem, 2.4vw, 2.25rem);
-  --text-heading--line-height: 1.08;
-  --text-lead: clamp(1.0625rem, 1.5vw, 1.375rem);
+  --text-heading--line-height: 1.12;
+  --text-lead: clamp(1.125rem, 1.5vw, 1.375rem);
   --text-lead--line-height: 1.5;
 
-  /* Radii — deliberately restrained */
+  /* Radii — square or subtly rounded only */
   --radius-xs: 2px;
   --radius-sm: 4px;
-  --radius-md: 10px;
-  --radius-lg: 18px;
 
-  /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-marquee: marquee 38s linear infinite;
-  --animate-spin-slow: spin 22s linear infinite;
-  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
-
-  @keyframes marquee {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
-
-  @keyframes pulse-dot {
-    0%,
-    100% {
-      box-shadow: 0 0 0 0 rgb(196 181 253 / 0.7);
-    }
-    50% {
-      box-shadow: 0 0 0 6px rgb(196 181 253 / 0);
-    }
-  }
 }
 
-/* ------------------------------------------------------------------
-   Custom utilities
-   ------------------------------------------------------------------ */
-
-/* Page container with a 16px minimum gutter on phones */
+/* Page container: 16px gutters on phones, 32px on tablets, 48px on desktop */
 @utility container-x {
   width: 100%;
   margin-inline: auto;
   max-width: 90rem;
-  padding-inline: clamp(1rem, 4vw, 3rem);
-}
+  padding-inline: 1rem;
 
-/* Italic serif accent used inside large headlines */
-@utility accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
 
-/* Small uppercase monospace label */
-@utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
+  @media (width >= 80rem) {
+    padding-inline: 3rem;
+  }
 }
-
-/* Hairline grid used as a background texture */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
-@utility bg-grid-light {
-  background-image:
-    linear-gradient(to right, rgb(11 10 16 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(11 10 16 / 0.06) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
-/* Outlined display text */
-@utility text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px currentColor;
-}
-
-/* ------------------------------------------------------------------
-   Base
-   ------------------------------------------------------------------ */
 
 @layer base {
   html {
@@ -146,9 +76,16 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
   }
 
   ::selection {
@@ -158,10 +95,10 @@
 
   :focus-visible {
     outline: 2px solid var(--color-iris);
-    outline-offset: 3px;
+    outline-offset: 4px;
   }
 
-  .dark-surface :focus-visible {
+  .on-dark :focus-visible {
     outline-color: var(--color-lavender);
   }
 

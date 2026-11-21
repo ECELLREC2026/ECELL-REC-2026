@@ -7,26 +7,18 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="dark-surface relative isolate flex min-h-[85svh] items-center overflow-hidden bg-ink text-paper">
-      <div aria-hidden className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
-      <div aria-hidden className="absolute left-1/2 top-1/2 -z-10 size-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-iris/30 blur-[140px]" />
-      <div className="container-x pb-20 pt-32">
-        <p className="eyebrow text-muted-dark">Error 404</p>
-        <h1 className="mt-6 max-w-[12ch] font-display text-display font-medium tracking-[-0.045em]">
-          This page isn&apos;t built <span className="accent text-lavender">yet.</span>
+    <section className="bg-paper">
+      <div className="container-x pb-24 pt-32 md:pb-32 md:pt-48">
+        <p className="text-muted">Error 404</p>
+        <h1 className="mt-4 max-w-[14ch] text-display font-medium tracking-[-0.04em]">
+          This page doesn&apos;t exist.
         </h1>
-        <p className="mt-8 max-w-md text-lead text-paper/70">
-          Every great venture has a few dead ends. Let&apos;s get you back to
-          something that exists.
+        <p className="mt-8 max-w-md text-lead text-ink/80">
+          The link may be broken or the page may have moved.
         </p>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <ButtonLink href="/" variant="light" size="lg">
-            Back home
-          </ButtonLink>
-          <ButtonLink href="/contact" variant="outline-light" size="lg">
-            Contact us
-          </ButtonLink>
-        </div>
+        <ButtonLink href="/" className="mt-8">
+          Go to the home page
+        </ButtonLink>
       </div>
     </section>
   );

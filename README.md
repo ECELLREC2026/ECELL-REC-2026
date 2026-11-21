@@ -43,7 +43,7 @@ Project initiated on 21st of November 2026.
 
 | Route          | Page                                                    |
 | -------------- | ------------------------------------------------------- |
-| `/`            | Home: hero, intro, initiatives, events, gallery, impact |
+| `/`            | Home: hero, what we run, statement, events, gallery     |
 | `/about`       | Story, vision & mission, values, objectives, journey    |
 | `/members`     | Faculty, leadership and core team                       |
 | `/initiatives` | Programs, workshops, competitions                       |
@@ -89,7 +89,6 @@ Everything editable lives in `apps/web/src/content/`. You don't need to touch an
 | `resources.ts`   | Resource categories and links                               |
 | `faqs.ts`        | FAQ categories, questions and answers                       |
 | `about.ts`       | About page copy: story, vision, mission, values, journey    |
-| `impact.ts`      | Home page outcomes and (verified) metrics                   |
 
 The shapes of all content are defined in `content/types.ts`, so TypeScript flags missing or mistyped fields.
 
@@ -102,7 +101,7 @@ Until then, a typographic wordmark is shown. To change the favicon, replace `app
 
 ### Adding photos
 
-Any item with an optional `image` field (members, initiatives, events, gallery) shows designed placeholder artwork until you provide one:
+Any item with an optional `image` field (members, initiatives, events, gallery) shows a plain labelled placeholder until you provide one:
 
 ```ts
 image: { src: "/images/gallery/pitch-night.jpg", alt: "Students pitching to the judging panel" }
@@ -122,19 +121,28 @@ The site deliberately avoids inventing official details. These are placeholders:
 - **Social links:** all `url: null` in `site.ts` (they show as "coming soon")
 - **Members:** all entries are "To be announced" (`placeholder: true`)
 - **Events:** all sample events (`isSample: true`) with "Date TBA"
-- **Impact metrics:** `value: null` shows "TBA" in `impact.ts`
-- **Gallery and other images:** placeholder artwork
+- **Photos:** solid placeholders labelled with the photo that belongs there (home hero, initiatives, events, members, gallery)
 - **About copy and initiative descriptions:** draft text, to be reviewed by E-Cell REC
 - **Address:** verify the college address in `site.ts`
 
 ## Design system
 
-Design tokens are defined once in `apps/web/src/app/globals.css` (`@theme`):
+Design tokens are defined once in `apps/web/src/app/globals.css` (`@theme`).
 
-- **Colors:** `ink`, `charcoal`, `graphite` (dark), `paper`, `mist`, `fog` (light), plus brand `iris` (purple), `lavender`, `lilac`, `plum`
-- **Type:** Bricolage Grotesque (display/body), Instrument Serif italic (accents, via the `accent` utility), JetBrains Mono (labels, via `eyebrow`). Fluid sizes: `text-mega`, `text-display`, `text-title`, `text-heading`, `text-lead`
-- **Radii:** `rounded-xs` → `rounded-lg`, kept deliberately restrained
-- **Layout:** `container-x` gives a centered container with a minimum 16px gutter
+- **Colors (solid only):** `paper` (warm white), `sand`, `stone`, `charcoal`, `ink`, and one brand purple, `iris`, with `lavender` for accent text on dark backgrounds.
+- **Type:** Space Grotesk for headlines and DM Sans for body text. Fluid sizes: `text-mega`, `text-display`, `text-title`, `text-heading`, `text-lead`.
+- **Radii:** square or 2–4px (`rounded-xs`, `rounded-sm`). No pill shapes.
+- **Spacing:** a strict 4px grid. Use whole Tailwind steps only (`p-4` = 16px), never half steps such as `p-1.5`.
+- **Layout:** `container-x` gives 16px gutters on phones, 32px on tablets and 48px on desktop. Headlines are left-aligned, with supporting text in offset columns.
+
+### Design rules
+
+- Purple is an accent: the active nav marker, link hovers and focus rings. The one exception is the home page's full-width purple statement section, the site's single bright moment. Don't add a second one.
+- No gradients, glows, blurs, glassmorphism or decorative floating shapes.
+- No eyebrow labels, ALL-CAPS labels or icon boxes.
+- Use one primary button per section. Secondary actions are underlined text links.
+- Motion is limited to short fades, 12px rises, headline line reveals and the scroll-linked journey line.
+- Never add statistics, testimonials or achievements that aren't verified.
 
 ## Accessibility and performance
 

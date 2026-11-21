@@ -2,67 +2,40 @@
 
 import { motion, useScroll, useSpring } from "framer-motion";
 import { useRef } from "react";
-import { EASE_OUT_EXPO } from "@/components/motion/Reveal";
-import { pad } from "@/lib/cn";
+import { Reveal } from "@/components/motion/Reveal";
 
 type Step = { step: string; title: string; body: string };
 
 /**
- * Vertical journey with a progress line that fills as the visitor scrolls.
- * Steps alternate sides on large screens.
+ * A numbered journey. A thin line beside the steps fills as the visitor
+ * scrolls, showing progress through the sequence.
  */
 export function Journey({ steps }: { steps: Step[] }) {
   const ref = useRef<HTMLOListElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 70%", "end 60%"],
-  });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
 
   return (
     <ol ref={ref} className="relative mt-16 md:mt-24">
-      {/* Track + progress */}
-      <span aria-hidden className="absolute bottom-0 left-[11px] top-0 w-px bg-paper/15 lg:left-1/2" />
+      <span aria-hidden className="absolute bottom-0 left-0 top-0 w-px bg-paper/20" />
       <motion.span
         aria-hidden
         style={{ scaleY }}
-        className="absolute bottom-0 left-[11px] top-0 w-px origin-top bg-lavender lg:left-1/2"
+        className="absolute bottom-0 left-0 top-0 w-px origin-top bg-lavender"
       />
-
-      {steps.map((s, i) => {
-        const right = i % 2 === 1;
-        return (
-          <li key={s.step} className="relative grid pb-16 pl-12 last:pb-0 lg:grid-cols-2 lg:pl-0">
-            <span
-              aria-hidden
-              className="absolute left-0 top-1 grid size-[23px] place-items-center rounded-full border border-lavender bg-ink lg:left-1/2 lg:-translate-x-1/2"
-            >
-              <span className="size-2 rounded-full bg-lavender" />
-            </span>
-            <motion.div
-              initial={{ opacity: 0, x: right ? 40 : -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-              transition={{ duration: 0.9, ease: EASE_OUT_EXPO }}
-              className={
-                right
-                  ? "lg:col-start-2 lg:pl-16"
-                  : "lg:col-start-1 lg:pr-16 lg:text-right"
-              }
-            >
-              <p className="eyebrow text-lavender">
-                {pad(i + 1)} — {s.step}
-              </p>
-              <h3 className="mt-4 font-display text-4xl font-medium tracking-[-0.04em] md:text-6xl">
-                {s.title}
-              </h3>
-              <p className={`mt-4 max-w-md leading-relaxed text-paper/65 ${right ? "" : "lg:ml-auto"}`}>
-                {s.body}
-              </p>
-            </motion.div>
-          </li>
-        );
-      })}
+      {steps.map((s, i) => (
+        <Reveal
+          as="li"
+          key={s.step}
+          className="grid gap-4 pb-16 pl-8 last:pb-0 md:grid-cols-12 md:gap-8 md:pl-12"
+        >
+          <p className="font-display text-xl text-lavender md:col-span-2">
+            {String(i + 1).padStart(2, "0")} {s.step}
+          </p>
+          <h3 className="text-heading font-medium tracking-[-0.02em] md:col-span-4">{s.title}</h3>
+          <p className="max-w-md text-muted-dark md:col-span-5 md:col-start-8">{s.body}</p>
+        </Reveal>
+      ))}
     </ol>
   );
 }

@@ -1,85 +1,91 @@
 import type { Initiative } from "./types";
 
 /**
- * Program formats E-Cell REC runs or plans to run. Descriptions are
- * representative — update them with official details as programs are confirmed.
- * Add `image: { src: "/images/initiatives/...", alt: "..." }` to replace
- * the placeholder artwork.
+ * Program formats E-Cell REC runs or plans to run. Descriptions explain the
+ * format; replace them with official details (frequency, dates, eligibility)
+ * as programs are confirmed. Add `image` to replace the placeholder.
  */
 export const initiatives: Initiative[] = [
   {
     id: "ideation-labs",
     title: "Ideation Labs",
     category: "Workshop",
-    summary: "Hands-on sessions for finding problems worth solving.",
-    description:
-      "Small-group workshops where students learn to spot real problems, frame them sharply and generate ideas worth testing. Expect sticky notes, fast feedback and frameworks you can reuse.",
-    highlights: ["Problem discovery", "Design thinking", "Rapid ideation"],
-    tone: "iris",
+    summary: "Workshops on finding a problem worth solving.",
+    whatHappens:
+      "You work in small groups to pick a problem you've seen on campus or at home, interview people who have it, and turn what you learn into an idea you can test.",
+    forWho: "Anyone, including students who don't have an idea yet.",
+    outcome: "A clearly defined problem and a first idea to test.",
+    tone: "mid",
     featured: true,
   },
   {
     id: "founder-talks",
     title: "Founder Talks",
     category: "Speaker Series",
-    summary: "Honest conversations with people who've built things.",
-    description:
-      "Fireside chats and talks with founders, operators and ecosystem builders — focused on what actually happened, not the highlight reel. Every session ends with open Q&A.",
-    highlights: ["Fireside chats", "Open Q&A", "Real stories"],
-    tone: "ink",
+    summary: "Talks and Q&A sessions with people who have started companies.",
+    whatHappens:
+      "A founder or operator talks about how they started, what went wrong and what they would do differently. At least half the session is open questions from students.",
+    forWho: "All students.",
+    outcome: "A realistic picture of starting up, and a chance to ask directly.",
+    tone: "dark",
     featured: true,
   },
   {
     id: "pitch-arena",
     title: "Pitch Arena",
     category: "Competition",
-    summary: "Pitch your idea, get grilled, get better.",
-    description:
-      "A pitch competition where teams present to a panel and receive direct, constructive feedback. Built to sharpen storytelling, thinking under pressure and the business behind the idea.",
-    highlights: ["Live pitching", "Panel feedback", "Storytelling"],
-    tone: "lavender",
+    summary: "A pitch competition with feedback from a panel.",
+    whatHappens:
+      "Teams present an idea in a fixed time slot, then answer questions from the panel. Every team gets written feedback, not just the winners.",
+    forWho: "Teams with an idea at any stage, from sketch to prototype.",
+    outcome: "Practice pitching under pressure and specific feedback on your idea.",
+    tone: "light",
     featured: true,
   },
   {
     id: "startup-bootcamp",
     title: "Startup Bootcamp",
     category: "Program",
-    summary: "A structured path from idea to first prototype.",
-    description:
-      "A multi-week program that takes teams through validation, business models, prototyping and pitching — with weekly milestones that keep momentum high.",
-    highlights: ["Customer validation", "Business models", "MVP sprints"],
-    tone: "plum",
+    summary: "A multi-week program that takes a team from idea to prototype.",
+    whatHappens:
+      "Weekly sessions on customer interviews, business models, building a prototype and pitching, with a task to finish before the next session.",
+    forWho: "Teams of two to four who want to commit to an idea for several weeks.",
+    outcome: "A tested idea, a working prototype and a pitch.",
+    tone: "mid",
     featured: true,
   },
   {
     id: "build-sprints",
     title: "Build Sprints",
     category: "Competition",
-    summary: "Time-boxed challenges around real problems.",
-    description:
-      "Hackathon-style sprints where cross-disciplinary teams build solutions to real campus and community problems in a single, focused stretch.",
-    highlights: ["Cross-disciplinary teams", "Prototyping", "Demo day"],
-    tone: "mist",
+    summary: "Hackathon-style challenges around real problems.",
+    whatHappens:
+      "Mixed teams of engineers, designers and business-minded students get a problem statement and a fixed time to build and demo a solution.",
+    forWho: "Students from any branch. You can join solo and be matched with a team.",
+    outcome: "A demo you built, and experience working on a mixed team.",
+    tone: "dark",
   },
   {
     id: "mentor-circles",
     title: "Mentor Circles",
     category: "Mentorship",
-    summary: "Small groups, experienced guides, regular check-ins.",
-    description:
-      "Peer groups paired with mentors for regular check-ins on ideas, projects and careers — a space to get unstuck and stay accountable.",
-    highlights: ["Peer learning", "Accountability", "Guidance"],
-    tone: "iris",
+    summary: "Small groups that meet a mentor regularly.",
+    whatHappens:
+      "A few students meet a mentor at regular intervals to talk through their project, decide next steps and report back on progress.",
+    forWho: "Students working on a project or idea who want regular guidance.",
+    outcome: "Accountability, and advice from someone with experience.",
+    tone: "light",
   },
   {
     id: "ecosystem-connect",
     title: "Ecosystem Connect",
     category: "Ecosystem",
-    summary: "Getting students closer to the startup world.",
-    description:
-      "Visits, meetups and collaborations that connect students with incubators, startups and the wider entrepreneurial ecosystem beyond campus.",
-    highlights: ["Startup visits", "Meetups", "Collaborations"],
-    tone: "ink",
+    summary: "Visits and meetups outside campus.",
+    whatHappens:
+      "Visits to incubators and startups, and attending ecosystem events, so students see how early-stage companies actually work.",
+    forWho: "Students curious about working at, or starting, a startup.",
+    outcome: "First-hand exposure and contacts outside the college.",
+    tone: "mid",
   },
 ];
 

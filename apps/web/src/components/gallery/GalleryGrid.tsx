@@ -1,18 +1,18 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { EASE_OUT_EXPO } from "@/components/motion/Reveal";
+import { EASE_OUT } from "@/components/motion/Reveal";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import type { GalleryCategory, GalleryItem } from "@/content/types";
-import { cn, pad } from "@/lib/cn";
+import { cn } from "@/lib/cn";
 
 const aspectClass: Record<GalleryItem["aspect"], string> = {
   portrait: "aspect-[4/5]",
   landscape: "aspect-[4/3]",
   square: "aspect-square",
-  tall: "aspect-[3/4.5]",
+  tall: "aspect-[2/3]",
 };
 
 type Filter = "All" | GalleryCategory;
@@ -43,11 +43,7 @@ export function GalleryGrid({
 
   return (
     <>
-      <div
-        role="group"
-        aria-label="Filter photos by category"
-        className="flex flex-wrap gap-2"
-      >
+      <div role="group" aria-label="Filter photos by category" className="flex flex-wrap gap-x-8 gap-y-2 border-b border-ink/15">
         {filters.map((f) => {
           const count = f === "All" ? items.length : items.filter((i) => i.category === f).length;
           const selected = filter === f;
@@ -58,23 +54,11 @@ export function GalleryGrid({
               aria-pressed={selected}
               onClick={() => setFilter(f)}
               className={cn(
-                "relative inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors",
-                selected
-                  ? "border-ink text-paper"
-                  : "border-ink/15 text-ink hover:border-ink/60",
+                "relative -mb-px border-b-2 py-4 text-[0.9375rem] transition-colors",
+                selected ? "border-iris text-ink" : "border-transparent text-muted hover:text-ink",
               )}
             >
-              {selected && (
-                <motion.span
-                  layoutId="gallery-filter"
-                  className="absolute inset-0 -z-0 rounded-full bg-ink"
-                  transition={{ type: "spring", stiffness: 400, damping: 35 }}
-                />
-              )}
-              <span className="relative">{f}</span>
-              <span className={cn("relative font-mono text-[0.6875rem]", selected ? "text-lavender" : "text-muted")}>
-                {pad(count)}
-              </span>
+              {f} <span className="text-muted">({count})</span>
             </button>
           );
         })}
@@ -88,43 +72,36 @@ export function GalleryGrid({
         key={filter}
         initial="hidden"
         animate="show"
-        variants={{ show: { transition: { staggerChildren: 0.05 } } }}
-        className="mt-12 columns-2 gap-3 sm:gap-4 lg:columns-3 [&>li]:mb-3 sm:[&>li]:mb-4"
+        variants={{ show: { transition: { staggerChildren: 0.04 } } }}
+        className="mt-12 columns-2 gap-4 lg:columns-3 [&>li]:mb-4"
       >
         {visible.map((item, i) => (
           <motion.li
             key={item.id}
             variants={{
-              hidden: { opacity: 0, y: 30 },
-              show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE_OUT_EXPO } },
+              hidden: { opacity: 0 },
+              show: { opacity: 1, transition: { duration: 0.4, ease: EASE_OUT } },
             }}
             className="break-inside-avoid"
           >
             <button
               type="button"
               onClick={(e) => open(i, e.currentTarget)}
-              className="group relative block w-full overflow-hidden rounded-sm text-left"
+              className="group block w-full text-left"
               aria-label={`Open ${item.title} in viewer`}
             >
               <MediaFrame
                 image={item.image}
                 alt={item.alt}
                 tone={item.tone}
-                seed={items.indexOf(item)}
                 zoomOnHover
-                label={item.category}
-                className={aspectClass[item.aspect]}
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                label={`Photo: ${item.title.toLowerCase()}`}
+                className={cn("rounded-sm", aspectClass[item.aspect])}
+                sizes="(min-width: 1024px) 33vw, 50vw"
               />
-              <span className="absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/35" />
-              <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 text-paper opacity-0 transition-all duration-500 ease-out-expo group-hover:opacity-100 group-focus-visible:opacity-100 translate-y-3 group-hover:translate-y-0">
-                <span>
-                  <span className="eyebrow block text-lavender">{item.category}</span>
-                  <span className="mt-1 block font-display text-xl font-medium">{item.title}</span>
-                </span>
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-paper text-ink">
-                  <Plus aria-hidden className="size-5" />
-                </span>
+              <span className="mt-2 flex justify-between gap-4 text-sm">
+                <span className="group-hover:underline group-hover:underline-offset-4">{item.title}</span>
+                <span className="text-muted">{item.category}</span>
               </span>
             </button>
           </motion.li>
@@ -133,13 +110,7 @@ export function GalleryGrid({
 
       <AnimatePresence>
         {active !== null && visible[active] && (
-          <Lightbox
-            items={visible}
-            index={active}
-            seedOf={(it) => items.indexOf(it)}
-            onIndexChange={setActive}
-            onClose={close}
-          />
+          <Lightbox items={visible} index={active} onIndexChange={setActive} onClose={close} />
         )}
       </AnimatePresence>
     </>
@@ -149,13 +120,11 @@ export function GalleryGrid({
 function Lightbox({
   items,
   index,
-  seedOf,
   onIndexChange,
   onClose,
 }: {
   items: GalleryItem[];
   index: number;
-  seedOf: (item: GalleryItem) => number;
   onIndexChange: (i: number) => void;
   onClose: () => void;
 }) {
@@ -211,77 +180,55 @@ function Lightbox({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
-      className="dark-surface fixed inset-0 z-[60] flex flex-col bg-ink/95 text-paper backdrop-blur-md"
+      transition={{ duration: 0.2 }}
+      className="on-dark fixed inset-0 z-[60] flex flex-col bg-ink text-paper"
     >
       <div className="container-x flex h-16 items-center justify-between md:h-20">
-        <p className="font-mono text-sm text-muted-dark">
-          {pad(index + 1)} <span className="opacity-50">/ {pad(total)}</span>
+        <p className="text-sm text-muted-dark">
+          {index + 1} of {total}
         </p>
         <button
           ref={closeRef}
           type="button"
           onClick={onClose}
-          className="grid size-11 place-items-center rounded-full border border-paper/25 transition-colors hover:bg-paper hover:text-ink"
+          className="-mr-2 flex h-12 items-center gap-2 px-2 hover:text-lavender"
           aria-label="Close viewer"
         >
-          <X className="size-5" />
+          Close <X aria-hidden className="size-5" />
         </button>
       </div>
 
-      {/* Clicking the backdrop closes the viewer */}
-      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-6 md:px-24" onClick={onClose}>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.figure
-            key={item.id}
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.97 }}
-            transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
-            className="flex h-full max-h-[78svh] w-full max-w-5xl flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <MediaFrame
-              image={item.image}
-              alt={item.alt}
-              tone={item.tone}
-              seed={seedOf(item)}
-              label={item.category}
-              className="min-h-0 w-full flex-1 rounded-sm"
-              sizes="100vw"
-            />
-            <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
-              <span className="font-display text-2xl font-medium tracking-tight">{item.title}</span>
-              <span className="eyebrow text-lavender">{item.category}</span>
-            </figcaption>
-          </motion.figure>
-        </AnimatePresence>
+      <div className="container-x flex min-h-0 flex-1 flex-col pb-6">
+        <motion.figure
+          key={item.id}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.25 }}
+          className="flex min-h-0 flex-1 flex-col"
+        >
+          <MediaFrame
+            image={item.image}
+            alt={item.alt}
+            tone={item.tone}
+            label={`Photo: ${item.title.toLowerCase()}`}
+            className="min-h-0 w-full flex-1 rounded-sm"
+            sizes="100vw"
+          />
+          <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
+            <span className="font-display text-2xl font-medium">{item.title}</span>
+            <span className="text-muted-dark">{item.category}</span>
+          </figcaption>
+        </motion.figure>
 
         {total > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                prev();
-              }}
-              aria-label="Previous photo"
-              className="absolute left-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-paper/25 bg-ink/60 transition-colors hover:bg-paper hover:text-ink md:left-6 md:size-14"
-            >
-              <ChevronLeft className="size-5" />
+          <div className="mt-4 flex justify-between border-t border-paper/15 pt-4">
+            <button type="button" onClick={prev} className="flex h-12 items-center gap-2 hover:text-lavender" aria-label="Previous photo">
+              <ArrowLeft aria-hidden className="size-5" /> Previous
             </button>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                next();
-              }}
-              aria-label="Next photo"
-              className="absolute right-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-paper/25 bg-ink/60 transition-colors hover:bg-paper hover:text-ink md:right-6 md:size-14"
-            >
-              <ChevronRight className="size-5" />
+            <button type="button" onClick={next} className="flex h-12 items-center gap-2 hover:text-lavender" aria-label="Next photo">
+              Next <ArrowRight aria-hidden className="size-5" />
             </button>
-          </>
+          </div>
         )}
       </div>
     </motion.div>

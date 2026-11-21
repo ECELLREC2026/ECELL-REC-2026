@@ -2,36 +2,22 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
-import { EASE_OUT_EXPO } from "./Reveal";
-
-type SplitHeadlineProps = {
-  lines: ReactNode[];
-  /** Delay before the first line starts, in seconds. */
-  delay?: number;
-  lineClassName?: string;
-};
+import { EASE_OUT } from "./Reveal";
 
 /**
- * Reveals a headline line by line, each sliding up from behind a mask.
- * Render it inside the heading element (`<h1>`) so semantics are preserved.
+ * Reveals a headline line by line from behind a mask. Render it inside the
+ * heading element so semantics are preserved.
  */
-export function SplitHeadline({
-  lines,
-  delay = 0.1,
-  lineClassName,
-}: SplitHeadlineProps) {
+export function SplitHeadline({ lines, delay = 0.05 }: { lines: ReactNode[]; delay?: number }) {
   return (
     <>
       {lines.map((line, i) => (
-        <span
-          key={i}
-          className={`block overflow-hidden pb-[0.08em] ${lineClassName ?? ""}`}
-        >
+        <span key={i} className="block overflow-hidden pb-[0.06em]">
           <motion.span
-            className="block will-change-transform"
-            initial={{ y: "105%" }}
+            className="block"
+            initial={{ y: "100%" }}
             animate={{ y: "0%" }}
-            transition={{ duration: 1.1, ease: EASE_OUT_EXPO, delay: delay + i * 0.12 }}
+            transition={{ duration: 0.7, ease: EASE_OUT, delay: delay + i * 0.08 }}
           >
             {line}
           </motion.span>

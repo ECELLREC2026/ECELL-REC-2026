@@ -3,20 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useScroll,
-  useSpring,
-} from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { heroTone, mainNav } from "@/content/navigation";
+import { mainNav } from "@/content/navigation";
 import { site } from "@/content/site";
-import { cn, pad } from "@/lib/cn";
+import { cn } from "@/lib/cn";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { SocialLinks } from "@/components/ui/SocialLinks";
-import { EASE_OUT_EXPO } from "@/components/motion/Reveal";
+import { EASE_OUT } from "@/components/motion/Reveal";
 import { Logo } from "./Logo";
 
 function isActive(pathname: string, href: string) {
@@ -29,28 +22,25 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
+  const { scrollY } = useScroll();
 
-  const { scrollY, scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
-
+  // Hide while scrolling down, show again when scrolling up.
   useMotionValueEvent(scrollY, "change", (y) => {
     const delta = y - lastY.current;
-    setScrolled(y > 24);
+    setScrolled(y > 8);
     if (y < 160) setHidden(false);
-    else if (delta > 6) setHidden(true);
-    else if (delta < -6) setHidden(false);
+    else if (delta > 8) setHidden(true);
+    else if (delta < -8) setHidden(false);
     lastY.current = y;
   });
 
-  // Lock scroll, make the page inert and listen for Escape while the menu is open.
+  // While the menu is open: lock scroll, make the page inert, close on Escape.
   useEffect(() => {
     if (!open) return;
     const outside = [document.getElementById("main"), document.getElementById("site-footer")];
     document.body.style.overflow = "hidden";
     outside.forEach((el) => el?.setAttribute("inert", ""));
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
@@ -60,31 +50,25 @@ export function Header() {
   }, [open]);
 
   const close = () => setOpen(false);
-  // Unknown routes render the (dark) 404 page.
-  const darkHero = (heroTone[pathname] ?? "dark") === "dark";
-  const lightText = open || scrolled || darkHero;
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-out-expo",
+        "fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-out-expo",
         hidden && !open && "-translate-y-full",
       )}
     >
       <div
         className={cn(
-          "transition-colors duration-500",
-          scrolled && !open
-            ? "dark-surface border-b border-paper/10 bg-ink/85 backdrop-blur-xl"
-            : "border-b border-transparent",
-          lightText ? "dark-surface text-paper" : "text-ink",
+          "border-b transition-colors duration-200",
+          scrolled || open ? "border-ink/10 bg-paper" : "border-transparent bg-transparent",
         )}
       >
-        <div className="container-x flex h-16 items-center justify-between gap-6 md:h-20">
+        <div className="container-x flex h-16 items-center justify-between gap-8 md:h-20">
           <Logo onClick={close} />
 
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-0.5">
+            <ul className="flex items-center gap-5 xl:gap-8">
               {mainNav.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
@@ -93,18 +77,12 @@ export function Header() {
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "relative flex items-center gap-1.5 rounded-full px-3 py-2 text-[0.8125rem] font-medium tracking-tight transition-colors",
-                        active
-                          ? lightText
-                            ? "bg-paper/10 text-paper"
-                            : "bg-ink/[0.06] text-ink"
-                          : lightText
-                            ? "text-paper/70 hover:text-paper"
-                            : "text-ink/65 hover:text-ink",
+                        "relative block py-2 text-sm transition-colors xl:text-[0.9375rem]",
+                        active ? "text-ink" : "text-ink/60 hover:text-ink",
                       )}
                     >
-                      {active && <span aria-hidden className="size-1.5 rounded-full bg-iris" />}
                       {item.label}
+                      {active && <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-iris" />}
                     </Link>
                   </li>
                 );
@@ -112,12 +90,8 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <ButtonLink
-              href={site.joinHref}
-              variant={lightText ? "light" : "dark"}
-              className="hidden sm:inline-flex"
-            >
+          <div className="flex items-center gap-4">
+            <ButtonLink href={site.joinHref} className="hidden h-10 px-4 sm:inline-flex">
               Join E-Cell
             </ButtonLink>
             <button
@@ -126,81 +100,58 @@ export function Header() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className={cn(
-                "grid size-11 place-items-center rounded-full border transition-colors lg:hidden",
-                lightText ? "border-paper/25 hover:bg-paper/10" : "border-ink/20 hover:bg-ink/5",
-              )}
+              className="-mr-2 grid size-12 place-items-center lg:hidden"
             >
-              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+              {open ? <X className="size-6" /> : <Menu className="size-6" />}
             </button>
           </div>
         </div>
-
-        {/* Scroll progress */}
-        <motion.div
-          aria-hidden
-          style={{ scaleX: progress }}
-          className={cn("h-px origin-left bg-lavender", !scrolled && "opacity-0")}
-        />
       </div>
 
       <AnimatePresence>
         {open && (
           <motion.div
             id="mobile-menu"
-            key="mobile-menu"
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
-            animate={{ clipPath: "inset(0 0 0% 0)" }}
-            exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
-            className="dark-surface fixed inset-0 -z-10 flex flex-col overflow-y-auto bg-ink text-paper lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-y-auto bg-paper md:top-20 lg:hidden"
           >
-            <div aria-hidden className="pointer-events-none absolute -right-32 top-1/3 size-96 rounded-full bg-iris/30 blur-[100px]" />
-            <nav aria-label="Mobile" className="container-x relative flex-1 pt-28">
-              <ul className="border-t border-paper/10">
+            <nav aria-label="Mobile" className="container-x flex-1 pt-4">
+              <ul>
                 {mainNav.map((item, i) => {
                   const active = isActive(pathname, item.href);
                   return (
                     <motion.li
                       key={item.href}
-                      initial={{ opacity: 0, y: 24 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.15 + i * 0.04 }}
-                      className="border-b border-paper/10"
+                      transition={{ duration: 0.3, ease: EASE_OUT, delay: 0.04 * i }}
+                      className="border-b border-ink/10"
                     >
                       <Link
                         href={item.href}
                         onClick={close}
                         aria-current={active ? "page" : undefined}
-                        className="group flex items-baseline gap-4 py-3.5"
+                        className={cn(
+                          "flex items-center justify-between py-4 font-display text-[2rem] font-medium leading-tight tracking-[-0.03em]",
+                          active ? "text-iris" : "text-ink",
+                        )}
                       >
-                        <span className="font-mono text-xs text-muted-dark">{pad(i + 1)}</span>
-                        <span
-                          className={cn(
-                            "font-display text-[2.25rem] font-medium leading-none tracking-[-0.04em] transition-colors sm:text-5xl",
-                            active ? "text-lavender" : "group-hover:text-lavender",
-                          )}
-                        >
-                          {item.label}
-                        </span>
-                        {active && <span className="accent ml-auto text-lg text-lavender">you are here</span>}
+                        {item.label}
+                        {active && <span className="font-sans text-sm font-normal tracking-normal">Current page</span>}
                       </Link>
                     </motion.li>
                   );
                 })}
               </ul>
             </nav>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="container-x relative flex flex-wrap items-center justify-between gap-6 py-8"
-            >
-              <ButtonLink href={site.joinHref} variant="light" onClick={close}>
+            <div className="container-x py-8">
+              <ButtonLink href={site.joinHref} onClick={close}>
                 Join E-Cell
               </ButtonLink>
-              <SocialLinks links={site.socials} tone="dark" />
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

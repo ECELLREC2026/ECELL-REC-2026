@@ -3,8 +3,8 @@
  * `src/content`, so updating the site never requires touching components.
  */
 
-/** Color treatment used by placeholder artwork and accents. */
-export type Tone = "iris" | "lavender" | "ink" | "plum" | "mist";
+/** Neutral shade used for image placeholders until photos are added. */
+export type Tone = "light" | "mid" | "dark";
 
 /**
  * A real image. Place files in `apps/web/public/images/...` and reference
@@ -66,9 +66,14 @@ export type Initiative = {
   id: string;
   title: string;
   category: InitiativeCategory;
+  /** One sentence: what this is. */
   summary: string;
-  description: string;
-  highlights: string[];
+  /** What actually happens in a session. */
+  whatHappens: string;
+  /** Who should come. */
+  forWho: string;
+  /** What a participant leaves with. */
+  outcome: string;
   tone: Tone;
   image?: ImageAsset;
   featured?: boolean;
@@ -87,6 +92,8 @@ export type EventItem = {
   dateLabel: string;
   location: string;
   summary: string;
+  /** Who the event is for, e.g. "Open to all REC students". */
+  audience: string;
   tone: Tone;
   image?: ImageAsset;
   /** External registration link (form, Unstop, etc.). */

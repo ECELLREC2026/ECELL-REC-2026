@@ -1,123 +1,89 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
-import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { FinalCta } from "@/components/sections/FinalCta";
 import { MediaFrame } from "@/components/ui/MediaFrame";
-import { Tag } from "@/components/ui/Tag";
 import { initiatives } from "@/content/initiatives";
-import { mailto } from "@/content/site";
-import { cn, pad } from "@/lib/cn";
+import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
   title: "Initiatives",
   description:
-    "Workshops, speaker series, competitions, programs and mentorship from E-Cell REC.",
+    "Workshops, speaker series, competitions, programs and mentorship run by E-Cell REC — what happens, who they're for and what you leave with.",
 };
 
 export default function InitiativesPage() {
-  const categories = Array.from(new Set(initiatives.map((i) => i.category)));
-
   return (
     <>
       <PageHero
-        index="03"
-        eyebrow="Initiatives"
-        tone="light"
-        titleLines={[
-          "Programs",
-          "for the",
-          <span key="r" className="accent text-iris">restless.</span>,
-        ]}
-        intro="Every initiative is built around one idea: you learn to build by building. Pick a starting point — or try them all."
-        aside={
-          <nav aria-label="Initiatives on this page">
-            <ul className="flex flex-wrap gap-2">
-              {initiatives.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    className="inline-flex rounded-full border border-ink/15 px-3.5 py-1.5 text-sm transition-colors hover:border-ink hover:bg-ink hover:text-paper"
-                  >
-                    {item.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        }
-      />
+        titleLines={[`${initiatives.length} ways to`, "work on an idea."]}
+        intro="Each initiative covers a different stage, from finding a problem to pitching a prototype. Here's what happens in each one, who it's for and what you leave with."
+      >
+        <nav aria-label="Initiatives on this page">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {initiatives.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+                  {item.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </PageHero>
 
-      <section aria-label="All initiatives" className="bg-paper pb-12">
+      <section aria-label="All initiatives" className="bg-paper pb-16">
         <div className="container-x">
-          <p className="eyebrow border-y border-ink/10 py-4 text-muted">
-            {pad(initiatives.length)} initiatives · {categories.join(" · ")}
-          </p>
-
           {initiatives.map((item, i) => {
             const flip = i % 2 === 1;
             return (
               <article
                 key={item.id}
                 id={item.id}
-                className="group grid scroll-mt-28 items-center gap-10 border-b border-ink/10 py-16 md:py-24 lg:grid-cols-12 lg:gap-16"
+                className="grid scroll-mt-24 gap-8 border-t border-ink/15 py-16 md:py-24 lg:grid-cols-12 lg:gap-12"
               >
-                <ImageReveal className={cn("lg:col-span-7", flip && "lg:order-2")}>
+                <Reveal className={cn("lg:col-span-6", flip && "lg:order-2 lg:col-start-7")}>
                   <MediaFrame
                     image={item.image}
-                    alt={item.image?.alt ?? `Placeholder artwork for ${item.title}`}
+                    alt={item.image?.alt ?? `Placeholder for a photo of ${item.title}`}
                     tone={item.tone}
-                    seed={i}
-                    zoomOnHover
-                    label={item.category}
-                    className="aspect-[4/3] rounded-sm md:aspect-[16/10]"
-                    sizes="(min-width: 1024px) 58vw, 100vw"
+                    label={`Photo: ${item.title}`}
+                    className="aspect-[4/3] rounded-sm"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
                   />
-                </ImageReveal>
+                </Reveal>
 
-                <div className={cn("lg:col-span-5", flip && "lg:order-1")}>
-                  <Reveal>
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-sm text-muted">{pad(i + 1)}</span>
-                      <span aria-hidden className="h-px w-10 bg-ink/20" />
-                      <Tag>{item.category}</Tag>
+                <Reveal delay={0.08} className={cn("lg:col-span-5", flip ? "lg:order-1" : "lg:col-start-8")}>
+                  <p className="text-muted">{item.category}</p>
+                  <h2 className="mt-2 text-title font-medium tracking-[-0.03em]">{item.title}</h2>
+                  <p className="mt-4 text-lead">{item.summary}</p>
+                  <dl className="mt-8 space-y-4 border-t border-ink/15 pt-6">
+                    <div>
+                      <dt className="text-sm font-medium">What happens</dt>
+                      <dd className="mt-1 text-muted">{item.whatHappens}</dd>
                     </div>
-                    <h2 className="mt-6 font-display text-title font-medium tracking-[-0.04em]">
-                      {item.title}
-                    </h2>
-                    <p className="accent mt-4 text-2xl text-iris">{item.summary}</p>
-                    <p className="mt-5 text-lg leading-relaxed text-muted">{item.description}</p>
-                    <ul className="mt-8 flex flex-wrap gap-2">
-                      {item.highlights.map((h) => (
-                        <li key={h} className="rounded-full bg-lilac px-3.5 py-1.5 text-sm text-plum">
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
-                  </Reveal>
-                </div>
+                    <div>
+                      <dt className="text-sm font-medium">Who it&apos;s for</dt>
+                      <dd className="mt-1 text-muted">{item.forWho}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-sm font-medium">You leave with</dt>
+                      <dd className="mt-1 text-muted">{item.outcome}</dd>
+                    </div>
+                  </dl>
+                </Reveal>
               </article>
             );
           })}
         </div>
       </section>
 
-      {/* Propose an initiative */}
-      <section className="dark-surface bg-ink py-20 text-paper md:py-28">
-        <div className="container-x grid gap-10 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-8">
-            <p className="eyebrow text-muted-dark">Have an idea for one?</p>
-            <h2 className="mt-6 font-display text-title font-medium tracking-[-0.04em]">
-              The best initiatives start as a <span className="accent text-lavender">student&apos;s suggestion.</span>
-            </h2>
-          </div>
-          <div className="md:col-span-4 md:justify-self-end">
-            <ButtonLink href={mailto("Initiative idea for E-Cell REC")} variant="light" size="lg">
-              Pitch us an initiative
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
+      <FinalCta
+        title="Have an idea for a new initiative?"
+        body="If there's a workshop, competition or program you'd like to see at REC, tell us what it is and who it would help."
+        buttonLabel="Suggest an initiative"
+        subject="Initiative idea for E-Cell REC"
+      />
     </>
   );
 }

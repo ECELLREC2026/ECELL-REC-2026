@@ -15,10 +15,11 @@ export const events: EventItem[] = [
     category: "Workshop",
     status: "upcoming",
     dateLabel: "Date TBA",
-    location: "Venue TBA · REC campus",
+    location: "Venue TBA, REC campus",
     summary:
-      "A fast-paced session on finding problems worth solving and turning them into testable ideas.",
-    tone: "iris",
+      "Pick a problem you care about, interview two classmates about it and leave with an idea you can test.",
+    audience: "Open to all REC students",
+    tone: "mid",
     isSample: true,
   },
   {
@@ -27,10 +28,11 @@ export const events: EventItem[] = [
     category: "Speaker Series",
     status: "upcoming",
     dateLabel: "Date TBA",
-    location: "Venue TBA · REC campus",
+    location: "Venue TBA, REC campus",
     summary:
-      "An open conversation with a founder about starting up, failing forward and building teams.",
-    tone: "plum",
+      "A founder talks about starting a company, followed by open questions from students.",
+    audience: "Open to all REC students",
+    tone: "dark",
     isSample: true,
   },
   {
@@ -39,10 +41,11 @@ export const events: EventItem[] = [
     category: "Competition",
     status: "upcoming",
     dateLabel: "Date TBA",
-    location: "Venue TBA · REC campus",
+    location: "Venue TBA, REC campus",
     summary:
-      "Teams pitch early-stage ideas to a panel and walk away with sharp, honest feedback.",
-    tone: "lavender",
+      "Teams pitch an early-stage idea to a panel. Every team receives written feedback.",
+    audience: "Teams of two to four",
+    tone: "light",
     isSample: true,
   },
   {
@@ -52,8 +55,9 @@ export const events: EventItem[] = [
     status: "past",
     dateLabel: "Date TBA",
     location: "REC campus",
-    summary: "An introduction to E-Cell REC, its verticals and how to get involved.",
-    tone: "ink",
+    summary: "An introduction to E-Cell REC, its teams and how to get involved.",
+    audience: "Open to all REC students",
+    tone: "dark",
     isSample: true,
   },
   {
@@ -63,8 +67,9 @@ export const events: EventItem[] = [
     status: "past",
     dateLabel: "Date TBA",
     location: "REC campus",
-    summary: "A practical workshop on empathy, problem framing and prototyping.",
-    tone: "mist",
+    summary: "Interviewing users, framing a problem and sketching a first prototype.",
+    audience: "Open to all REC students",
+    tone: "light",
     isSample: true,
   },
   {
@@ -74,8 +79,9 @@ export const events: EventItem[] = [
     status: "past",
     dateLabel: "Date TBA",
     location: "REC campus",
-    summary: "Mapping how an idea creates, delivers and captures value.",
-    tone: "iris",
+    summary: "Mapping who an idea serves, what it costs and how it could earn money.",
+    audience: "Open to all REC students",
+    tone: "mid",
     isSample: true,
   },
   {
@@ -85,8 +91,9 @@ export const events: EventItem[] = [
     status: "past",
     dateLabel: "Date TBA",
     location: "REC campus",
-    summary: "A quiz on startups, brands, business history and the ecosystem.",
-    tone: "plum",
+    summary: "A team quiz on startups, brands and business history.",
+    audience: "Teams of two",
+    tone: "dark",
     isSample: true,
   },
 ];
@@ -97,7 +104,7 @@ export const pastEvents = events.filter((e) => e.status === "past");
 /** Splits an event date into display parts, falling back to the label. */
 export function formatEventDate(event: EventItem) {
   if (!event.date) {
-    return { day: "TBA", month: "Date", full: event.dateLabel };
+    return { day: "TBA", month: "", full: event.dateLabel };
   }
   const d = new Date(`${event.date}T00:00:00`);
   return {
