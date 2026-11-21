@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EASE_OUT } from "@/components/motion/Reveal";
 import { MediaFrame } from "@/components/ui/MediaFrame";
-import type { GalleryCategory, GalleryItem } from "@/content/types";
+import type { GalleryItem } from "@/content/types";
 import { cn } from "@/lib/cn";
 
 const aspectClass: Record<GalleryItem["aspect"], string> = {
@@ -15,14 +15,14 @@ const aspectClass: Record<GalleryItem["aspect"], string> = {
   tall: "aspect-[2/3]",
 };
 
-type Filter = "All" | GalleryCategory;
+type Filter = string;
 
 export function GalleryGrid({
   items,
   categories,
 }: {
   items: GalleryItem[];
-  categories: GalleryCategory[];
+  categories: string[];
 }) {
   const [filter, setFilter] = useState<Filter>("All");
   const [active, setActive] = useState<number | null>(null);
@@ -43,6 +43,7 @@ export function GalleryGrid({
 
   return (
     <>
+      {categories.length > 1 && (
       <div role="group" aria-label="Filter photos by category" className="flex flex-wrap gap-x-8 gap-y-2 border-b border-ink/15">
         {filters.map((f) => {
           const count = f === "All" ? items.length : items.filter((i) => i.category === f).length;
@@ -63,6 +64,7 @@ export function GalleryGrid({
           );
         })}
       </div>
+      )}
 
       <p className="sr-only" aria-live="polite">
         Showing {visible.length} photos{filter === "All" ? "" : ` in ${filter}`}.
@@ -99,9 +101,8 @@ export function GalleryGrid({
                 className={cn("rounded-sm", aspectClass[item.aspect])}
                 sizes="(min-width: 1024px) 33vw, 50vw"
               />
-              <span className="mt-2 flex justify-between gap-4 text-sm">
-                <span className="group-hover:underline group-hover:underline-offset-4">{item.title}</span>
-                <span className="text-muted">{item.category}</span>
+              <span className="mt-2 block text-sm group-hover:underline group-hover:underline-offset-4">
+                {item.title}
               </span>
             </button>
           </motion.li>
@@ -216,7 +217,7 @@ function Lightbox({
           />
           <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
             <span className="font-display text-2xl font-medium">{item.title}</span>
-            <span className="text-muted-dark">{item.category}</span>
+            <span className="text-muted-dark">{item.source ?? item.category}</span>
           </figcaption>
         </motion.figure>
 

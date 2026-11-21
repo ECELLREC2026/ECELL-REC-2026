@@ -1,28 +1,61 @@
-﻿import type { GalleryCategory, GalleryItem } from "./types";
-
-export const galleryCategories: GalleryCategory[] = [
-  "Events",
-  "Workshops",
-  "Team",
-  "Campus",
-];
+﻿import type { GalleryItem } from "./types";
 
 /**
- * PLACEHOLDER gallery. Official photographs will replace these.
- * Add photos to `apps/web/public/images/gallery/` and set
- * `image: { src: "/images/gallery/file.jpg", alt: "Describe the photo" }`.
+ * Gallery photographs. Add photos to `apps/web/public/images/...` and list
+ * them here; filters are built automatically from each item's `category`.
  */
 export const gallery: GalleryItem[] = [
-  { id: "g-01", title: "Pitch session", category: "Events", alt: "Placeholder for a photo of a pitch session", aspect: "landscape", tone: "mid" },
-  { id: "g-02", title: "Whiteboard ideation", category: "Workshops", alt: "Placeholder for a photo of students ideating at a whiteboard", aspect: "portrait", tone: "light" },
-  { id: "g-03", title: "Core team meet", category: "Team", alt: "Placeholder for a photo of the core team", aspect: "square", tone: "dark" },
-  { id: "g-04", title: "Campus evenings", category: "Campus", alt: "Placeholder for a photo of the campus", aspect: "tall", tone: "dark" },
-  { id: "g-05", title: "Speaker on stage", category: "Events", alt: "Placeholder for a photo of a guest speaker on stage", aspect: "portrait", tone: "light" },
-  { id: "g-06", title: "Prototype review", category: "Workshops", alt: "Placeholder for a photo of a prototype review", aspect: "landscape", tone: "dark" },
-  { id: "g-07", title: "Volunteers briefing", category: "Team", alt: "Placeholder for a photo of volunteers before an event", aspect: "landscape", tone: "mid" },
-  { id: "g-08", title: "Audience Q&A", category: "Events", alt: "Placeholder for a photo of audience questions", aspect: "square", tone: "dark" },
-  { id: "g-09", title: "Sticky-note wall", category: "Workshops", alt: "Placeholder for a photo of a sticky-note wall", aspect: "tall", tone: "light" },
-  { id: "g-10", title: "Campus walkway", category: "Campus", alt: "Placeholder for a photo of a campus walkway", aspect: "landscape", tone: "light" },
-  { id: "g-11", title: "Team huddle", category: "Team", alt: "Placeholder for a photo of a team huddle", aspect: "portrait", tone: "dark" },
-  { id: "g-12", title: "Demo table", category: "Events", alt: "Placeholder for a photo of a demo table", aspect: "square", tone: "mid" },
+  {
+    id: "fe-group-1",
+    title: "Group photo after the session",
+    category: "Funding Essentials",
+    source: "Funding Essentials for Student Startups · 29 August 2026",
+    alt: "Attendees of the Funding Essentials session standing together for a group photo in a classroom",
+    aspect: "landscape",
+    tone: "mid",
+    image: { src: "/images/events/funding-essentials/group-photo-1.jpg", alt: "Attendees of the Funding Essentials session standing together for a group photo in a classroom" },
+  },
+  {
+    id: "fe-discussion-2",
+    title: "A participant speaks during the discussion",
+    category: "Funding Essentials",
+    source: "Funding Essentials for Student Startups · 29 August 2026",
+    alt: "A participant speaks while others listen at the discussion table",
+    aspect: "portrait",
+    tone: "mid",
+    image: { src: "/images/events/funding-essentials/discussion-2.jpg", alt: "A participant speaks while others listen at the discussion table" },
+  },
+  {
+    id: "fe-discussion-1",
+    title: "Discussion around the table",
+    category: "Funding Essentials",
+    source: "Funding Essentials for Student Startups · 29 August 2026",
+    alt: "Students seated along a table listen as a participant speaks during the discussion",
+    aspect: "landscape",
+    tone: "mid",
+    image: { src: "/images/events/funding-essentials/discussion-1.jpg", alt: "Students seated along a table listen as a participant speaks during the discussion" },
+  },
+  {
+    id: "fe-group-2",
+    title: "Attendees in front of the boards",
+    category: "Funding Essentials",
+    source: "Funding Essentials for Student Startups · 29 August 2026",
+    alt: "Group photo of the session's attendees in front of the classroom boards",
+    aspect: "landscape",
+    tone: "mid",
+    image: { src: "/images/events/funding-essentials/group-photo-2.jpg", alt: "Group photo of the session's attendees in front of the classroom boards" },
+  },
+  {
+    id: "fe-group-3",
+    title: "Closing group photo",
+    category: "Funding Essentials",
+    source: "Funding Essentials for Student Startups · 29 August 2026",
+    alt: "Another group photo of the attendees after the session",
+    aspect: "landscape",
+    tone: "mid",
+    image: { src: "/images/events/funding-essentials/group-photo-3.jpg", alt: "Another group photo of the attendees after the session" },
+  },
 ];
+
+/** Filter categories, in the order they first appear. */
+export const galleryCategories = Array.from(new Set(gallery.map((g) => g.category)));

@@ -19,11 +19,17 @@ export const site = {
    * wordmark is rendered instead.
    */
   logo: {
-    src: null as string | null,
-    alt: "E-Cell REC logo",
-    width: 160,
-    height: 40,
+    src: "/brand/ecell-rec-logo.png" as string | null,
+    alt: "E-Cell, Raghu Engineering College",
+    width: 386,
+    height: 135,
   },
+
+  /** Institutional logos, shown on the About page. */
+  institutionLogos: [
+    { src: "/brand/raghu-engineering-college-logo.png", alt: "Raghu Engineering College (Autonomous), Visakhapatnam, established 2001", width: 256, height: 86 },
+    { src: "/brand/iic-logo.png", alt: "Institution's Innovation Council, a Ministry of HRD initiative", width: 256, height: 101 },
+  ],
 
   contact: {
     // PLACEHOLDER — replace with the official E-Cell REC email address.

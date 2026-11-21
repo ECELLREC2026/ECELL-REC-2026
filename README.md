@@ -87,17 +87,23 @@ Everything editable lives in `apps/web/src/content/`. You don't need to touch an
 | `events.ts`      | Upcoming and past events                                    |
 | `gallery.ts`     | Gallery items and categories                                |
 | `resources.ts`   | Resource categories and links                               |
+| `funding-guide.ts` | Funding notes (terms, sources, checklist) on the Resources page |
 | `faqs.ts`        | FAQ categories, questions and answers                       |
 | `about.ts`       | About page copy: story, vision, mission, values, journey    |
 
 The shapes of all content are defined in `content/types.ts`, so TypeScript flags missing or mistyped fields.
 
-### Adding the official logo
+### Logo
 
-1. Put the file in `apps/web/public/brand/`, e.g. `ecell-rec-logo.svg`.
-2. In `content/site.ts`, set `logo.src` to `"/brand/ecell-rec-logo.svg"` and adjust `width`/`height`.
+The official E-Cell logo is at `apps/web/public/brand/ecell-rec-logo.png`, taken from the IIC event reports. It's inverted to white automatically in the dark footer. To replace it, for example with a higher-resolution SVG, update `logo` in `content/site.ts`. The Raghu Engineering College and IIC logos in the same folder appear on the About page. To change the favicon, replace `apps/web/src/app/icon.svg`.
 
-Until then, a typographic wordmark is shown. To change the favicon, replace `apps/web/src/app/icon.svg`.
+### Sources of real content
+
+Event details, results and photos come from two official IIC event reports:
+- *Eureka! Road to Enterprise 2026*
+- *Funding Essentials for Student Startups*
+
+Participant contact details in those reports are deliberately **not** published.
 
 ### Adding photos
 
@@ -120,8 +126,10 @@ The site deliberately avoids inventing official details. These are placeholders:
 - **Email:** `ecell@example.com` in `site.ts`
 - **Social links:** all `url: null` in `site.ts` (they show as "coming soon")
 - **Members:** all entries are "To be announced" (`placeholder: true`)
-- **Events:** all sample events (`isSample: true`) with "Date TBA"
-- **Photos:** solid placeholders labelled with the photo that belongs there (home hero, initiatives, events, members, gallery)
+- **Eureka 2026:** exact date not yet published (the report says "to be inserted"). There are no photographs yet.
+- **Funding Essentials:** the report marks the title, date (29 Aug 2026) and speaker details as "[confirm]".
+- **Upcoming events:** none listed. Add them to `events.ts`.
+- **Photos:** initiatives and member portraits still use labelled placeholders.
 - **About copy and initiative descriptions:** draft text, to be reviewed by E-Cell REC
 - **Address:** verify the college address in `site.ts`
 

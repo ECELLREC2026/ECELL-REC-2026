@@ -98,16 +98,38 @@ export type EventItem = {
   image?: ImageAsset;
   /** External registration link (form, Unstop, etc.). */
   registrationUrl?: string;
+  /** Body that organised the event, e.g. the college's IIC. */
+  organizer?: string;
+  /** e.g. "08:30 AM – 04:30 PM". */
+  time?: string;
+  /** e.g. "Hybrid (offline and online)". */
+  format?: string;
+  /** Speaker or resource person. */
+  speaker?: string;
+  /** Number of participants or teams, as recorded. */
+  participation?: string;
+  /** Longer description of what happened. */
+  overview?: string;
+  /** Key points: what happened, or what was covered. */
+  highlights?: { heading: string; items: string[] };
+  /** Ranked results for competitions. */
+  results?: { place: string; name: string; teamLead: string }[];
+  /** Event photographs. The first one is used as the cover. */
+  photos?: ImageAsset[];
+  /** Shown beneath the details, e.g. which facts are still being confirmed. */
+  note?: string;
   /** Sample entries are labelled in the UI until replaced with real events. */
   isSample?: boolean;
 };
 
-export type GalleryCategory = "Events" | "Workshops" | "Team" | "Campus";
-
 export type GalleryItem = {
   id: string;
+  /** Caption describing what the photo shows. */
   title: string;
-  category: GalleryCategory;
+  /** Used for the gallery filters — usually the event name. */
+  category: string;
+  /** Event the photo is from, with its date, shown under the caption. */
+  source?: string;
   alt: string;
   aspect: "portrait" | "landscape" | "square" | "tall";
   tone: Tone;

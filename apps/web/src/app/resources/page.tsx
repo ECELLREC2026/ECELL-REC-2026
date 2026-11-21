@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
+import { FundingGuide } from "@/components/resources/FundingGuide";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { resourceCategories } from "@/content/resources";
 
@@ -15,10 +16,15 @@ export default function ResourcesPage() {
     <>
       <PageHero
         titleLines={["Where to learn", "the basics."]}
-        intro="Guides, books, government programs and tools we recommend to students starting out. All links go to external sites; E-Cell REC isn't affiliated with any of them."
+        intro="Notes on startup funding from a recent session on campus, plus guides, books, government programs and tools we recommend. External links go to sites E-Cell REC isn't affiliated with."
       >
         <nav aria-label="Resource categories">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <li>
+              <a href="#funding-essentials" className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+                Funding essentials
+              </a>
+            </li>
             {resourceCategories.map((c) => (
               <li key={c.id}>
                 <a href={`#${c.id}`} className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
@@ -32,6 +38,7 @@ export default function ResourcesPage() {
 
       <div className="bg-paper pb-24 md:pb-32">
         <div className="container-x space-y-24">
+          <FundingGuide />
           {resourceCategories.map((c) => (
             <section
               key={c.id}

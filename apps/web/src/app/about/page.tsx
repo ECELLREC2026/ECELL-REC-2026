@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Journey } from "@/components/about/Journey";
+import { TextLink } from "@/components/ui/ButtonLink";
+import { site } from "@/content/site";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { FinalCta } from "@/components/sections/FinalCta";
@@ -51,8 +54,36 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Institution */}
+      <section aria-labelledby="institution-title" className="bg-paper py-24 md:py-32">
+        <div className="container-x grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <h2 id="institution-title" className="text-heading font-medium tracking-[-0.02em]">
+              Part of Raghu Engineering College
+            </h2>
+            <p className="mt-4 max-w-xl text-lg text-muted">
+              E-Cell REC is a student body of Raghu Engineering College
+              (Autonomous), Visakhapatnam. Recent entrepreneurship events on
+              campus, including the Eureka! pitching competition and the
+              Funding Essentials session, were organised by the college&apos;s
+              Institution&apos;s Innovation Council (IIC).
+            </p>
+            <TextLink href="/events" className="mt-6">
+              See recent events
+            </TextLink>
+          </div>
+          <ul className="flex flex-wrap items-center gap-12 lg:col-span-5 lg:col-start-8">
+            {site.institutionLogos.map((logo) => (
+              <li key={logo.src}>
+                <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className="h-16 w-auto" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* What entrepreneurship means */}
-      <section className="bg-paper py-24 md:py-32">
+      <section className="border-t border-ink/10 bg-paper py-24 md:py-32">
         <div className="container-x">
           <SectionHeader title="What entrepreneurship means to us" />
           <p className="mt-8 max-w-3xl text-lead text-ink/80">{meaning.statement}</p>

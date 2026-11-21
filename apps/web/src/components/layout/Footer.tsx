@@ -2,14 +2,15 @@ import Link from "next/link";
 import { mainNav } from "@/content/navigation";
 import { mailto, site } from "@/content/site";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { Logo } from "./Logo";
 
 export function Footer() {
   return (
     <footer id="site-footer" className="on-dark bg-ink text-paper">
       <div className="container-x grid gap-12 py-16 md:grid-cols-12 md:py-24">
         <div className="md:col-span-5">
-          <p className="font-display text-2xl font-semibold tracking-[-0.03em]">E-Cell REC</p>
-          <p className="mt-4 max-w-sm text-muted-dark">
+          <Logo inverted />
+          <p className="mt-6 max-w-sm text-muted-dark">
             The Entrepreneurship Cell of {site.institution}. We run workshops,
             talks, competitions and mentorship for students who want to start
             something.

@@ -5,7 +5,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { gallery } from "@/content/gallery";
 import { cn } from "@/lib/cn";
 
-/** An asymmetric photo composition: one large frame, two stacked, one offset. */
+/** An asymmetric photo composition: one large frame, two smaller ones. */
 const layout = [
   "col-span-2 aspect-[4/3] md:col-span-7 md:row-span-2 md:aspect-auto",
   "aspect-square md:col-span-5 md:aspect-auto",
@@ -13,14 +13,16 @@ const layout = [
 ];
 
 export function GalleryHighlights() {
-  const items = gallery.slice(0, layout.length);
+  // Prefer the discussion shots here; the hero already shows a group photo.
+  const items = [gallery[2], gallery[1], gallery[3]].filter(Boolean).slice(0, layout.length);
+  if (items.length === 0) return null;
 
   return (
     <section className="bg-paper py-24 md:py-32">
       <div className="container-x">
         <SectionHeader
           title="From recent sessions"
-          description="Photographs from E-Cell REC events will appear here once the official collection is ready."
+          description="Photographs from the Funding Essentials for Student Startups session, August 2026."
           action={<TextLink href="/gallery">Open the gallery</TextLink>}
         />
 
@@ -31,7 +33,6 @@ export function GalleryHighlights() {
                 image={item.image}
                 alt={item.alt}
                 tone={item.tone}
-                label={`Photo: ${item.title.toLowerCase()}`}
                 className="size-full rounded-sm"
                 sizes="(min-width: 768px) 50vw, 100vw"
               />

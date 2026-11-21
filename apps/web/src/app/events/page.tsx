@@ -1,34 +1,38 @@
 import type { Metadata } from "next";
 import { EventCard } from "@/components/events/EventCard";
+import { PastEvent } from "@/components/events/PastEvent";
 import { PageHero } from "@/components/layout/PageHero";
-import { Reveal } from "@/components/motion/Reveal";
 import { FinalCta } from "@/components/sections/FinalCta";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { events, formatEventDate, pastEvents, upcomingEvents } from "@/content/events";
+import { TextLink } from "@/components/ui/ButtonLink";
+import { pastEvents, upcomingEvents } from "@/content/events";
 
 export const metadata: Metadata = {
   title: "Events",
-  description: "Upcoming and past workshops, talks and competitions from E-Cell REC.",
+  description:
+    "Events at Raghu Engineering College for student entrepreneurs, including the Eureka! Road to Enterprise 2026 pitching competition and the Funding Essentials for Student Startups session.",
 };
 
 export default function EventsPage() {
-  const hasSamples = events.some((e) => e.isSample);
-
   return (
     <>
       <PageHero
-        titleLines={["Workshops, talks", "and competitions."]}
-        intro="Most E-Cell events are open to every REC student. Each listing says who it's for, where it happens and how to sign up."
+        titleLines={["Pitches, sessions", "and workshops."]}
+        intro="Events for students who want to start something — from pitching an idea to a jury to learning how startup funding works."
       >
-        {hasSamples && (
-          <p className="border-l-2 border-iris pl-4 text-muted">
-            The events below are sample listings that show the format. Real
-            dates and registration links will be posted here.
-          </p>
-        )}
+        <nav aria-label="Events on this page">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {pastEvents.map((e) => (
+              <li key={e.id}>
+                <a href={`#${e.id}`} className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+                  {e.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </PageHero>
 
-      <section aria-labelledby="upcoming-heading" className="border-t border-ink/10 bg-paper py-16 md:py-24">
+      <section aria-labelledby="upcoming-heading" className="border-t border-ink/10 bg-sand py-16 md:py-24">
         <div className="container-x">
           <h2 id="upcoming-heading" className="text-title font-medium tracking-[-0.03em]">
             Upcoming
@@ -42,43 +46,35 @@ export default function EventsPage() {
               ))}
             </ul>
           ) : (
-            <p className="mt-8 text-lead text-muted">
-              Nothing is scheduled right now. New events will be listed here.
-            </p>
+            <div className="mt-6 max-w-xl">
+              <p className="text-lead text-ink/80">
+                No events are scheduled right now. New events will be listed
+                here with dates and registration links.
+              </p>
+              <TextLink href="/contact" className="mt-6">
+                Ask to be notified
+              </TextLink>
+            </div>
           )}
         </div>
       </section>
 
-      <section aria-labelledby="past-heading" className="bg-sand py-16 md:py-24">
+      <section aria-labelledby="past-heading" className="bg-paper py-16 md:py-24">
         <div className="container-x">
-          <SectionHeader id="past-heading" title="Past events" description="Sessions that have already taken place." />
-          <ul className="mt-12 border-t border-ink/15">
-            {pastEvents.map((event, i) => {
-              const date = formatEventDate(event);
-              return (
-                <Reveal
-                  as="li"
-                  key={event.id}
-                  delay={i * 0.04}
-                  className="grid gap-2 border-b border-ink/15 py-6 md:grid-cols-12 md:gap-8"
-                >
-                  <p className="text-muted md:col-span-2">{date.full}</p>
-                  <h3 className="text-xl font-medium tracking-[-0.01em] md:col-span-3">{event.title}</h3>
-                  <p className="text-ink/80 md:col-span-5">{event.summary}</p>
-                  <p className="text-sm text-muted md:col-span-2 md:text-right">
-                    {event.category}
-                    {event.isSample && <span className="block">Sample listing</span>}
-                  </p>
-                </Reveal>
-              );
-            })}
-          </ul>
+          <h2 id="past-heading" className="text-title font-medium tracking-[-0.03em]">
+            Past events
+          </h2>
+          <div className="mt-12 space-y-24">
+            {pastEvents.map((event) => (
+              <PastEvent key={event.id} event={event} />
+            ))}
+          </div>
         </div>
       </section>
 
       <FinalCta
         title="Suggest a speaker or topic."
-        body="Tell us who you'd like to hear from or what you'd like to learn. Many of our sessions start as student suggestions."
+        body="Tell us who you'd like to hear from or what you'd like to learn. Many sessions start as student suggestions."
         buttonLabel="Send a suggestion"
         subject="Event suggestion for E-Cell REC"
       />

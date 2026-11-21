@@ -8,9 +8,7 @@ export function Hero() {
   return (
     <section className="bg-paper">
       <div className="container-x pt-32 md:pt-48">
-        <p className="text-muted">
-          Entrepreneurship Cell · {site.institution}
-        </p>
+        <p className="text-muted">Entrepreneurship Cell · {site.institution}</p>
         <h1 className="mt-6 text-display font-medium tracking-[-0.04em]">
           <SplitHeadline lines={["We help REC students", "turn ideas into", "ventures."]} />
         </h1>
@@ -28,14 +26,21 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={0.4} className="lg:col-span-7 lg:col-start-6">
-            <MediaFrame
-              alt="Placeholder for a photo of students at an E-Cell REC session"
-              label="Photo: students at an E-Cell session"
-              tone="mid"
-              priority
-              className="aspect-[4/3] rounded-sm md:aspect-[16/10]"
-              sizes="(min-width: 1024px) 58vw, 100vw"
-            />
+            <figure>
+              <MediaFrame
+                image={{
+                  src: "/images/events/funding-essentials/group-photo-1.jpg",
+                  alt: "Attendees of the Funding Essentials for Student Startups session standing together for a group photo in a classroom at Raghu Engineering College",
+                }}
+                alt="Attendees of the Funding Essentials session"
+                priority
+                className="aspect-[4/3] rounded-sm"
+                sizes="(min-width: 1024px) 58vw, 100vw"
+              />
+              <figcaption className="mt-2 text-sm text-muted">
+                After the Funding Essentials for Student Startups session, 29 August 2026.
+              </figcaption>
+            </figure>
           </Reveal>
         </div>
       </div>
