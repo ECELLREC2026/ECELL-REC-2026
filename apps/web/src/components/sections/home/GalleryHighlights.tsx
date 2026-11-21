@@ -51,7 +51,7 @@ export function GalleryHighlights() {
                   seed={i}
                   zoomOnHover
                   label={item.category}
-                  className="absolute inset-0"
+                  className="size-full"
                   sizes="(min-width: 768px) 50vw, 100vw"
                 />
                 <span className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-between bg-ink/80 px-4 py-3 text-sm text-paper backdrop-blur transition-transform duration-500 ease-out-expo group-hover:translate-y-0 group-focus-visible:translate-y-0">

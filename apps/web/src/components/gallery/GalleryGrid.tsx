@@ -89,7 +89,7 @@ export function GalleryGrid({
         initial="hidden"
         animate="show"
         variants={{ show: { transition: { staggerChildren: 0.05 } } }}
-        className="mt-12 columns-1 gap-4 sm:columns-2 lg:columns-3 [&>li]:mb-4"
+        className="mt-12 columns-2 gap-3 sm:gap-4 lg:columns-3 [&>li]:mb-3 sm:[&>li]:mb-4"
       >
         {visible.map((item, i) => (
           <motion.li

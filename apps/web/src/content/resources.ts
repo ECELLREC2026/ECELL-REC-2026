@@ -39,7 +39,7 @@ export const resourceCategories: ResourceCategory[] = [
         title: "Atlas Guides",
         source: "Stripe",
         description: "Practical guides on business models, pricing and running a company.",
-        url: "https://stripe.com/guides/atlas",
+        url: "https://stripe.com/atlas/guides",
         type: "Guide",
       },
     ],
