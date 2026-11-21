@@ -1,0 +1,144 @@
+/**
+ * Shared content types. Every page reads from typed data files in
+ * `src/content`, so updating the site never requires touching components.
+ */
+
+/** Color treatment used by placeholder artwork and accents. */
+export type Tone = "iris" | "lavender" | "ink" | "plum" | "mist";
+
+/**
+ * A real image. Place files in `apps/web/public/images/...` and reference
+ * them as `/images/...`. When `image` is omitted, a designed placeholder is shown.
+ */
+export type ImageAsset = {
+  src: string;
+  alt: string;
+};
+
+export type SocialPlatform =
+  | "instagram"
+  | "linkedin"
+  | "x"
+  | "youtube"
+  | "github"
+  | "website";
+
+export type SocialLink = {
+  platform: SocialPlatform;
+  label: string;
+  /** `null` until the official URL is confirmed — rendered as "coming soon". */
+  url: string | null;
+};
+
+export type NavItem = {
+  href: string;
+  label: string;
+};
+
+export type MemberGroupId = "faculty" | "leadership" | "core";
+
+export type MemberGroup = {
+  id: MemberGroupId;
+  title: string;
+  description: string;
+};
+
+export type Member = {
+  id: string;
+  name: string;
+  role: string;
+  group: MemberGroupId;
+  image?: ImageAsset;
+  socials?: SocialLink[];
+  /** Marks placeholder entries so they are easy to find and replace. */
+  placeholder?: boolean;
+};
+
+export type InitiativeCategory =
+  | "Workshop"
+  | "Speaker Series"
+  | "Competition"
+  | "Program"
+  | "Mentorship"
+  | "Ecosystem";
+
+export type Initiative = {
+  id: string;
+  title: string;
+  category: InitiativeCategory;
+  summary: string;
+  description: string;
+  highlights: string[];
+  tone: Tone;
+  image?: ImageAsset;
+  featured?: boolean;
+};
+
+export type EventStatus = "upcoming" | "past";
+
+export type EventItem = {
+  id: string;
+  title: string;
+  category: string;
+  status: EventStatus;
+  /** ISO date (YYYY-MM-DD). Leave `undefined` until the date is confirmed. */
+  date?: string;
+  /** Shown when `date` is missing, e.g. "Date TBA". */
+  dateLabel: string;
+  location: string;
+  summary: string;
+  tone: Tone;
+  image?: ImageAsset;
+  /** External registration link (form, Unstop, etc.). */
+  registrationUrl?: string;
+  /** Sample entries are labelled in the UI until replaced with real events. */
+  isSample?: boolean;
+};
+
+export type GalleryCategory = "Events" | "Workshops" | "Team" | "Campus";
+
+export type GalleryItem = {
+  id: string;
+  title: string;
+  category: GalleryCategory;
+  alt: string;
+  aspect: "portrait" | "landscape" | "square" | "tall";
+  tone: Tone;
+  image?: ImageAsset;
+};
+
+export type ResourceType =
+  | "Guide"
+  | "Course"
+  | "Book"
+  | "Article"
+  | "Program"
+  | "Tool";
+
+export type Resource = {
+  id: string;
+  title: string;
+  source: string;
+  description: string;
+  url: string;
+  type: ResourceType;
+};
+
+export type ResourceCategory = {
+  id: string;
+  title: string;
+  description: string;
+  resources: Resource[];
+};
+
+export type Faq = {
+  id: string;
+  question: string;
+  answer: string;
+};
+
+export type FaqCategory = {
+  id: string;
+  title: string;
+  faqs: Faq[];
+};
