@@ -1,0 +1,19 @@
+{
+  "name": "ecell-rec-2026",
+  "private": true,
+  "description": "E-Cell REC — website monorepo for the Entrepreneurship Cell, Raghu Engineering College.",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start": "pnpm --filter @ecell/web start",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.13"
+  }
+}

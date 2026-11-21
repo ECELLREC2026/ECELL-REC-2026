@@ -1,0 +1,10 @@
+{
+  "name": "@ecell/tsconfig",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared TypeScript configuration for the E-Cell REC monorepo.",
+  "files": [
+    "base.json",
+    "nextjs.json"
+  ]
+}
