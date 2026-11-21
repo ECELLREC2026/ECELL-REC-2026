@@ -1,49 +1,45 @@
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { Reveal } from "@/components/motion/Reveal";
+import { Parallax } from "@/components/motion/Parallax";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { MediaFrame } from "@/components/ui/MediaFrame";
+import { Edge } from "@/components/ui/Edge";
+import { Sticker } from "@/components/ui/Sticker";
 import { site } from "@/content/site";
 
+/**
+ * Full-height lavender opener: giant condensed capitals, stickers drifting
+ * at different depths, and an arched seam into the violet story band.
+ */
 export function Hero() {
   return (
-    <section className="bg-paper">
-      <div className="container-x pt-32 md:pt-48">
-        <p className="text-muted">Entrepreneurship Cell · {site.institution}</p>
-        <h1 className="mt-6 text-display font-medium tracking-[-0.04em]">
-          <SplitHeadline lines={["We help REC students", "turn ideas into", "ventures."]} />
+    <section className="relative overflow-x-clip bg-paper">
+      <div className="container-x relative flex min-h-[100svh] flex-col justify-center pb-16 pt-28 md:pt-32">
+        <p className="text-lead text-ink-soft">Entrepreneurship Cell · {site.institution}</p>
+        <h1 className="mt-4 text-giant font-extrabold uppercase text-ink">
+          <SplitHeadline lines={["Ideas into", "ventures"]} />
         </h1>
 
-        <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12">
-          <Reveal delay={0.3} className="lg:col-span-4">
-            <p className="text-lead text-ink/80">
-              E-Cell REC runs workshops, founder talks, pitch competitions and
-              mentorship for students of every branch and year. You don&apos;t
-              need a startup or any experience to take part.
-            </p>
-            <ButtonLink href={site.joinHref} className="mt-8">
-              Join E-Cell REC
-            </ButtonLink>
-          </Reveal>
+        <Reveal delay={0.3} className="mt-10 flex flex-col items-start gap-8 md:mt-12 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-md text-lead text-ink-soft">
+            Workshops, founder talks, pitch nights and mentorship for REC
+            students of every branch and year.
+          </p>
+          <ButtonLink href={site.joinHref}>Join E-Cell REC</ButtonLink>
+        </Reveal>
 
-          <Reveal delay={0.4} className="lg:col-span-7 lg:col-start-6">
-            <figure>
-              <MediaFrame
-                image={{
-                  src: "/images/events/funding-essentials/group-photo-1.jpg",
-                  alt: "Attendees of the Funding Essentials for Student Startups session standing together for a group photo in a classroom at Raghu Engineering College",
-                }}
-                alt="Attendees of the Funding Essentials session"
-                priority
-                className="aspect-[4/3] rounded-sm"
-                sizes="(min-width: 1024px) 58vw, 100vw"
-              />
-              <figcaption className="mt-2 text-sm text-muted">
-                After the Funding Essentials for Student Startups session, 29 August 2026.
-              </figcaption>
-            </figure>
-          </Reveal>
-        </div>
+        {/* Stickers sit at different parallax depths. */}
+        <Parallax speed={120} className="pointer-events-none absolute right-[4%] top-[16%] w-[clamp(7rem,16vw,14rem)] md:right-[8%]">
+          <div className="pointer-events-auto">
+            <Sticker title={"Est.\nREC"} ring="E-Cell REC · Visakhapatnam" tone="orchid" spin={140} />
+          </div>
+        </Parallax>
+        <Parallax speed={60} className="pointer-events-none absolute bottom-[8%] right-[34%] hidden w-[clamp(6rem,11vw,10rem)] lg:block">
+          <div className="pointer-events-auto">
+            <Sticker title={"Every\nbranch"} ring="Every year · No experience needed" tone="periwinkle" spin={-120} />
+          </div>
+        </Parallax>
       </div>
+      <Edge shape="arch" className="-mb-px text-charcoal" />
     </section>
   );
 }

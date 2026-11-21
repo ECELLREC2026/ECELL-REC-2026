@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * The E-Cell REC logo, linking home. The official logo is black on a
- * transparent background; `inverted` renders it white for dark surfaces.
+ * transparent background; `inverted` renders it white for the deep bands (footer).
  * Falls back to a text wordmark if `site.logo.src` is null.
  */
 export function Logo({
@@ -34,7 +34,7 @@ export function Logo({
           className={cn("h-10 w-auto md:h-12", inverted && "invert")}
         />
       ) : (
-        <span className="font-display text-xl font-semibold tracking-[-0.03em]">E-Cell REC</span>
+        <span className="font-display text-xl font-semibold">E-Cell REC</span>
       )}
     </Link>
   );

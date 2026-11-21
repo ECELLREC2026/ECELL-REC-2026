@@ -2,71 +2,80 @@ import Link from "next/link";
 import { mainNav } from "@/content/navigation";
 import { mailto, site } from "@/content/site";
 import { SocialLinks } from "@/components/ui/SocialLinks";
-import { Logo } from "./Logo";
+import { Edge } from "@/components/ui/Edge";
+import { Sticker } from "@/components/ui/Sticker";
 
+const stickers = [
+  { href: "/initiatives", title: "What\nwe run", ring: "Initiatives", tone: "orchid" },
+  { href: "/events", title: "Events", ring: "Sessions · Talks · Pitches", tone: "periwinkle" },
+  { href: "/members", title: "The\nteam", ring: "Members", tone: "stone" },
+  { href: "/contact", title: "Say\nhi", ring: "Contact E-Cell REC", tone: "sand" },
+] as const;
+
+/**
+ * Footer after sweet-tape.com's closing frame: the lavender page hangs into
+ * a violet footer, the name is set on an arc, and the main destinations are
+ * stickers along the bottom.
+ */
 export function Footer() {
   return (
-    <footer id="site-footer" className="on-dark bg-ink text-paper">
-      <div className="container-x grid gap-12 py-16 md:grid-cols-12 md:py-24">
-        <div className="md:col-span-5">
-          <Logo inverted />
-          <p className="mt-6 max-w-sm text-muted-dark">
-            The Entrepreneurship Cell of {site.institution}. We run workshops,
-            talks, competitions and mentorship for students who want to start
-            something.
-          </p>
-        </div>
+    <footer id="site-footer" className="on-dark relative overflow-x-clip bg-charcoal text-paper">
+      <Edge shape="hang" className="-mt-px text-paper" />
 
-        <nav aria-label="Footer" className="md:col-span-2">
-          <h2 className="font-sans text-sm text-muted-dark">Pages</h2>
-          <ul className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2 md:grid-cols-1">
-            <li>
-              <Link href="/" className="hover:text-lavender">Home</Link>
+      <nav aria-label="Footer" className="container-x mt-8">
+        <ul className="flex flex-wrap justify-between gap-x-6">
+          {mainNav.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="touch-target font-display text-heading uppercase hover:text-accent">
+                {item.label}
+              </Link>
             </li>
-            {mainNav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="hover:text-lavender">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          ))}
+        </ul>
+      </nav>
 
-        <div className="md:col-span-2">
-          <h2 className="font-sans text-sm text-muted-dark">Follow</h2>
-          <SocialLinks links={site.socials} className="mt-4" />
-        </div>
+      {/* The name on an arc. Real text for assistive tech sits in the sr-only span. */}
+      <div className="container-x mt-8">
+        <span className="sr-only">{site.name}</span>
+        <svg aria-hidden viewBox="0 0 1000 300" className="block w-full">
+          <defs>
+            <path id="footer-arc" d="M60 290 Q 500 20 940 290" />
+          </defs>
+          <text className="fill-accent font-display" fontSize="190" fontWeight="800" textAnchor="middle">
+            <textPath href="#footer-arc" startOffset="50%">
+              {site.name.toUpperCase()}
+            </textPath>
+          </text>
+        </svg>
+      </div>
 
-        <div className="md:col-span-3">
-          <h2 className="font-sans text-sm text-muted-dark">Contact</h2>
-          <a
-            href={mailto()}
-            className="mt-4 block break-all underline decoration-paper/30 underline-offset-4 hover:decoration-paper"
-          >
+      <ul className="container-x -mt-[4vw] grid grid-cols-2 gap-4 sm:grid-cols-4 md:gap-8">
+        {stickers.map((s) => (
+          <li key={s.href}>
+            <Sticker href={s.href} title={s.title} ring={s.ring} tone={s.tone} spin={120} ariaLabel={s.ring} className="mx-auto w-full max-w-[14rem]" />
+          </li>
+        ))}
+      </ul>
+
+      <div className="container-x mt-16 grid gap-8 text-sm md:grid-cols-3">
+        <div>
+          <a href={mailto()} className="touch-target break-all underline decoration-line underline-offset-4 hover:decoration-paper">
             {site.contact.email}
           </a>
-          <address className="mt-4 not-italic text-muted-dark">
+          <address className="not-italic text-muted">
             {site.location.name}
             {site.location.lines.map((line) => (
               <span key={line} className="block">{line}</span>
             ))}
           </address>
-          <a
-            href={site.location.mapUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 inline-block text-sm text-lavender underline underline-offset-4"
-          >
-            Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
-          </a>
+        </div>
+        <SocialLinks links={site.socials} />
+        <div className="flex flex-col items-start md:items-end">
+          <a href="#top" className="touch-target hover:text-accent">Back to top</a>
+          <p className="text-muted">© {new Date().getFullYear()} {site.name}, {site.institution}</p>
         </div>
       </div>
-
-      <div className="container-x flex flex-col gap-4 border-t border-paper/10 py-6 text-sm text-muted-dark sm:flex-row sm:justify-between">
-        <p>© {new Date().getFullYear()} {site.name}, {site.institution}</p>
-        <a href="#top" className="hover:text-paper">Back to top</a>
-      </div>
+      <div className="pb-[max(2rem,env(safe-area-inset-bottom))]" />
     </footer>
   );
 }

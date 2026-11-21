@@ -21,18 +21,18 @@ export function PastEvent({ event }: { event: EventItem }) {
   ];
 
   return (
-    <article id={event.id} aria-labelledby={`${event.id}-title`} className="scroll-mt-24 border-t border-ink pt-8">
+    <article id={event.id} aria-labelledby={`${event.id}-title`} className="scroll-mt-24 pt-8">
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="text-muted">{event.category}</p>
-          <h3 id={`${event.id}-title`} className="mt-2 text-title font-medium tracking-[-0.03em]">
+          <h3 id={`${event.id}-title`} className="mt-2 text-title font-extrabold uppercase">
             {event.title}
           </h3>
           <p className="mt-6 text-lead">{event.summary}</p>
           {event.overview && <p className="mt-4 text-lg text-muted">{event.overview}</p>}
         </div>
 
-        <dl className="grid content-start gap-x-6 gap-y-2 self-start border-t border-ink/15 pt-4 text-sm sm:grid-cols-[8rem_1fr] lg:col-span-4 lg:col-start-9">
+        <dl className="grid content-start gap-x-6 gap-y-2 self-start pt-4 text-sm sm:grid-cols-[8rem_1fr] lg:col-span-4 lg:col-start-9">
           {details
             .filter(([, v]) => v)
             .map(([label, value]) => (
@@ -58,10 +58,10 @@ export function PastEvent({ event }: { event: EventItem }) {
       <div className="mt-12 grid gap-12 lg:grid-cols-12">
         {event.highlights && (
           <div className="lg:col-span-7">
-            <h4 className="font-display text-heading font-medium tracking-[-0.02em]">{event.highlights.heading}</h4>
+            <h4 className="font-display text-heading font-medium">{event.highlights.heading}</h4>
             <ul className="mt-6">
               {event.highlights.items.map((item) => (
-                <li key={item} className="border-t border-ink/15 py-4 text-ink/80">
+                <li key={item} className="py-4 text-ink-soft">
                   {item}
                 </li>
               ))}
@@ -71,10 +71,10 @@ export function PastEvent({ event }: { event: EventItem }) {
 
         {event.results && (
           <div className="lg:col-span-4 lg:col-start-9">
-            <h4 className="font-display text-heading font-medium tracking-[-0.02em]">Results</h4>
+            <h4 className="font-display text-heading font-medium">Results</h4>
             <ol className="mt-6">
               {event.results.map((r) => (
-                <li key={r.name} className="grid grid-cols-[5rem_1fr] border-t border-ink/15 py-4">
+                <li key={r.name} className="grid grid-cols-[5rem_1fr] py-4">
                   <span className="text-muted">{r.place}</span>
                   <span>
                     <span className="block font-display text-xl font-medium">{r.name}</span>
@@ -97,7 +97,7 @@ export function PastEvent({ event }: { event: EventItem }) {
         </ul>
       )}
 
-      {event.note && <p className="mt-8 border-l-2 border-iris pl-4 text-sm text-muted">{event.note}</p>}
+      {event.note && <p className="mt-8 text-sm text-muted">{event.note}</p>}
     </article>
   );
 }

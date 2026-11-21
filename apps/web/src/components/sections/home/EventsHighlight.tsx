@@ -18,18 +18,18 @@ export function EventsHighlight() {
           title={showingUpcoming ? "Coming up" : "Recent events"}
           description={
             showingUpcoming
-              ? "Upcoming sessions and how to take part."
-              : "What happened at recent sessions on campus. New events will be announced here."
+              ? undefined
+              : "New events will be announced here."
           }
           action={<TextLink href="/events">All events</TextLink>}
         />
 
-        <ul className="mt-16 border-t border-ink/15">
+        <ul className="mt-16">
           {list.map((event, i) => {
             const date = formatEventDate(event);
             const cover = event.photos?.[0] ?? event.image;
             return (
-              <Reveal as="li" key={event.id} delay={i * 0.05} className="border-b border-ink/15">
+              <Reveal as="li" key={event.id} delay={i * 0.05}>
                 <Link href={`/events#${event.id}`} className="group grid gap-6 py-8 md:grid-cols-12 md:gap-8">
                   <div className="md:col-span-3">
                     <MediaFrame
@@ -42,39 +42,15 @@ export function EventsHighlight() {
                       sizes="(min-width: 768px) 25vw, 100vw"
                     />
                   </div>
-                  <div className="md:col-span-6">
+                  <div className="md:col-span-8 md:col-start-5">
                     <p className="text-sm text-muted">
                       {event.category} · {date.full}
                     </p>
-                    <h3 className="mt-2 text-heading font-medium tracking-[-0.02em] group-hover:text-iris">
+                    <h3 className="mt-2 text-heading font-medium group-hover:text-accent">
                       {event.title}
                     </h3>
-                    <p className="mt-2 max-w-xl text-ink/80">{event.summary}</p>
+                    <p className="mt-2 max-w-xl text-ink-soft">{event.summary}</p>
                   </div>
-                  <dl className="grid content-start gap-2 text-sm md:col-span-3">
-                    {event.results?.[0] && (
-                      <div>
-                        <dt className="text-muted">Winner</dt>
-                        <dd>{event.results[0].name}</dd>
-                      </div>
-                    )}
-                    {event.speaker && (
-                      <div>
-                        <dt className="text-muted">Speaker</dt>
-                        <dd>{event.speaker}</dd>
-                      </div>
-                    )}
-                    {event.participation && (
-                      <div>
-                        <dt className="text-muted">Participation</dt>
-                        <dd>{event.participation}</dd>
-                      </div>
-                    )}
-                    <div>
-                      <dt className="text-muted">Where</dt>
-                      <dd>{event.location}</dd>
-                    </div>
-                  </dl>
                 </Link>
               </Reveal>
             );

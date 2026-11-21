@@ -60,8 +60,8 @@ export function Header() {
     >
       <div
         className={cn(
-          "border-b transition-colors duration-200",
-          scrolled || open ? "border-ink/10 bg-paper" : "border-transparent bg-transparent",
+          "pt-[env(safe-area-inset-top)] transition-colors duration-200",
+          scrolled || open ? "bg-paper" : "bg-transparent",
         )}
       >
         <div className="container-x flex h-16 items-center justify-between gap-8 md:h-20">
@@ -77,12 +77,20 @@ export function Header() {
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "relative block py-2 text-sm transition-colors xl:text-[0.9375rem]",
-                        active ? "text-ink" : "text-ink/60 hover:text-ink",
+                        "touch-target relative text-sm transition-colors xl:text-[0.9375rem]",
+                        active ? "text-ink" : "text-muted hover:text-ink",
                       )}
                     >
                       {item.label}
-                      {active && <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-iris" />}
+                      {active && (
+                        // Shared element: the marker glides between items on navigation.
+                        <motion.span
+                          layoutId="nav-marker"
+                          aria-hidden
+                          className="absolute inset-x-0 bottom-2 h-0.5 bg-accent"
+                          transition={{ type: "spring", stiffness: 500, damping: 40 }}
+                        />
+                      )}
                     </Link>
                   </li>
                 );
@@ -102,7 +110,20 @@ export function Header() {
               aria-label={open ? "Close menu" : "Open menu"}
               className="-mr-2 grid size-12 place-items-center lg:hidden"
             >
-              {open ? <X className="size-6" /> : <Menu className="size-6" />}
+              {/* One icon slot, cross-faded with a spring so a quick double tap
+                  reverses mid-way instead of snapping. */}
+              <AnimatePresence initial={false} mode="popLayout">
+                <motion.span
+                  key={open ? "x" : "menu"}
+                  initial={{ opacity: 0, rotate: -45 }}
+                  animate={{ opacity: 1, rotate: 0 }}
+                  exit={{ opacity: 0, rotate: 45 }}
+                  transition={{ type: "spring", stiffness: 600, damping: 35 }}
+                  className="grid place-items-center"
+                >
+                  {open ? <X className="size-6" /> : <Menu className="size-6" />}
+                </motion.span>
+              </AnimatePresence>
             </button>
           </div>
         </div>
@@ -112,11 +133,13 @@ export function Header() {
         {open && (
           <motion.div
             id="mobile-menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-y-auto bg-paper md:top-20 lg:hidden"
+            // Origin-aware: the panel grows out of the menu button (top right).
+            style={{ transformOrigin: "top right" }}
+            initial={{ opacity: 0, scale: 0.96, y: -8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: -8 }}
+            transition={{ type: "spring", stiffness: 520, damping: 42 }}
+            className="fixed inset-x-0 bottom-0 top-[calc(4rem+env(safe-area-inset-top))] flex flex-col overflow-y-auto bg-paper pb-[env(safe-area-inset-bottom)] md:top-[calc(5rem+env(safe-area-inset-top))] lg:hidden"
           >
             <nav aria-label="Mobile" className="container-x flex-1 pt-4">
               <ul>
@@ -128,19 +151,18 @@ export function Header() {
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3, ease: EASE_OUT, delay: 0.04 * i }}
-                      className="border-b border-ink/10"
                     >
                       <Link
                         href={item.href}
                         onClick={close}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "flex items-center justify-between py-4 font-display text-[2rem] font-medium leading-tight tracking-[-0.03em]",
-                          active ? "text-iris" : "text-ink",
+                          "flex items-center justify-between py-4 font-display text-[2rem] font-medium leading-tight",
+                          active ? "text-accent" : "text-ink",
                         )}
                       >
                         {item.label}
-                        {active && <span className="font-sans text-sm font-normal tracking-normal">Current page</span>}
+                        {active && <span aria-hidden className="h-0.5 w-6 bg-accent" />}
                       </Link>
                     </motion.li>
                   );

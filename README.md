@@ -137,19 +137,23 @@ The site deliberately avoids inventing official details. These are placeholders:
 
 Design tokens are defined once in `apps/web/src/app/globals.css` (`@theme`).
 
-- **Colors (solid only):** `paper` (warm white), `sand`, `stone`, `charcoal`, `ink`, and one brand purple, `iris`, with `lavender` for accent text on dark backgrounds.
-- **Type:** Space Grotesk for headlines and DM Sans for body text. Fluid sizes: `text-mega`, `text-display`, `text-title`, `text-heading`, `text-lead`.
-- **Radii:** square or 2–4px (`rounded-xs`, `rounded-sm`). No pill shapes.
+- **Direction: soft ultraviolet, sticker-pop** (after sweet-tape.com). Flat, full-bleed colour sections that meet on curved edges (`Edge`: arch, dip, hang, wave); giant condensed capitals; round stickers (`Sticker`) and tilted, taped photo cards; smooth inertial scrolling (`SmoothScroll`).
+- **Colors (OKLCH, hue ≈ 292–300):** `paper` lavender (the page), `sand` cream lilac (cards, alternate sections), `stone`, `line`, `charcoal` deep violet (bands, footer), `orchid` and `periwinkle` (pop band, stickers); text `ink`, `ink-soft`, `muted`; `accent` for links/buttons with `on-accent`. `.on-dark` lightens text and accent for violet bands. Every text pair is WCAG AA or better; don't put `muted` on orchid. Never use opacity modifiers.
+- **Type:** Barlow Condensed 800 in capitals for page and section titles (`text-giant`, `text-mega`, `text-display`, `text-title`), tight leading, never negative tracking. Inter Tight, sentence case, for everything else, including subtitles.
+- **Radii:** square or 2–4px (`rounded-xs`, `rounded-sm`). No pills or squircles.
 - **Spacing:** a strict 4px grid. Use whole Tailwind steps only (`p-4` = 16px), never half steps such as `p-1.5`.
-- **Layout:** `container-x` gives 16px gutters on phones, 32px on tablets and 48px on desktop. Headlines are left-aligned, with supporting text in offset columns.
+- **Layout:** `container-x` gives 16 / 32 / 48px gutters and respects device safe areas. `touch-target` gives small links a 44px hit area. `scrollbar-gutter: stable` stops layout shift when scroll is locked.
 
 ### Design rules
 
-- Purple is an accent: the active nav marker, link hovers and focus rings. The one exception is the home page's full-width purple statement section, the site's single bright moment. Don't add a second one.
-- No gradients, glows, blurs, glassmorphism or decorative floating shapes.
-- No eyebrow labels, ALL-CAPS labels or icon boxes.
+- Violet is the accent: buttons, the active nav marker, links and focus rings. Hovers use a small springy overshoot (`ease-spring`).
+- Team portraits: 4:5, at least 800×1000px, head and shoulders. They're shown as taped, tilted cards, violet-tinted, that straighten and turn full colour on hover; missing photos show initials on deep violet.
+- Avoid: eyebrows, ALL-CAPS labels, tags and pills, gradients, dithering, ASCII art, section numbering, periods at the end of titles, bordered containers, decorative dividers (rules only for table rows and FAQ rows), heavy italics, mono fonts, Instrument Serif.
+- Keep copy short; don't repeat what a heading already says.
 - Use one primary button per section. Secondary actions are underlined text links.
-- Motion is limited to short fades, 12px rises, headline line reveals and the scroll-linked journey line.
+- Home sequence: lavender hero → violet story collage → orchid wave ticker (`WaveMarquee`) → pinned sideways run of "To ideate / learn / pitch / build" (`Programs`) → events → gallery → closing call to action → violet footer with the name on an arc and sticker links.
+- Parallax: photos drift inside their frames (`MediaFrame`, on by default; pass `parallax={false}` to opt out) and headings move at their own speed (`<Parallax speed={n}>`). Transform-only, so no layout shift.
+- Motion uses springs so it can be interrupted mid-way. Menus grow from the control that opened them; gallery photos and nav/filter markers use shared-element (`layoutId`) transitions; lists stagger in. Reduced-motion users get fades only.
 - Never add statistics, testimonials or achievements that aren't verified.
 
 ## Accessibility and performance

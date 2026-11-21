@@ -6,10 +6,10 @@ import { cn } from "@/lib/cn";
 type Variant = "primary" | "inverse" | "outline" | "outline-inverse";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-paper hover:bg-iris",
-  inverse: "bg-paper text-ink hover:bg-sand",
-  outline: "border border-ink/30 text-ink hover:border-ink",
-  "outline-inverse": "border border-paper/40 text-paper hover:border-paper",
+  primary: "bg-accent text-on-accent hover:brightness-110",
+  inverse: "bg-accent text-on-accent hover:brightness-110",
+  outline: "bg-sand text-ink hover:bg-stone",
+  "outline-inverse": "bg-paper text-ink hover:bg-ink-soft",
 };
 
 type ButtonLinkProps = {
@@ -25,8 +25,9 @@ function isExternal(href: string) {
 }
 
 /**
- * The site's button, rendered as a link. Restrained: 4px corners, one arrow
- * that shifts slightly on hover.
+ * The site's button, rendered as a link. Violet fill, sentence case; lifts with a small springy overshoot on hover. The right padding is 4px
+ * tighter than the left: the arrow is lighter than a letter, so equal padding
+ * would look off-centre (optical centring).
  */
 export function ButtonLink({
   href,
@@ -36,7 +37,7 @@ export function ButtonLink({
   onClick,
 }: ButtonLinkProps) {
   const classes = cn(
-    "group/btn inline-flex h-12 items-center gap-3 rounded-sm px-6 text-[0.9375rem] font-medium transition-colors duration-200",
+    "group/btn inline-flex h-12 min-w-11 items-center gap-3 rounded-sm pl-6 pr-5 text-[0.9375rem] font-medium transition-[filter,transform] duration-300 ease-spring hover:-translate-y-0.5 active:translate-y-0",
     variants[variant],
     className,
   );
@@ -45,7 +46,7 @@ export function ButtonLink({
       {children}
       <ArrowRight
         aria-hidden
-        className="size-4 transition-transform duration-200 group-hover/btn:translate-x-1"
+        className="size-4 transition-transform duration-300 ease-spring group-hover/btn:translate-x-1"
       />
     </>
   );
@@ -82,7 +83,7 @@ export function TextLink({
   className?: string;
 }) {
   const classes = cn(
-    "group/link inline-flex items-center gap-2 font-medium underline decoration-current/30 underline-offset-4 transition-colors hover:decoration-current",
+    "group/link touch-target gap-2 font-medium underline decoration-line underline-offset-4 transition-colors hover:decoration-current",
     className,
   );
   const content = (

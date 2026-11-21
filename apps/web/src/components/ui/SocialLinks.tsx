@@ -15,7 +15,7 @@ export function SocialLinks({
   itemClassName?: string;
 }) {
   return (
-    <ul className={cn("flex flex-col gap-2", className)}>
+    <ul className={cn("flex flex-col", className)}>
       {links.map((link) =>
         link.url ? (
           <li key={link.platform}>
@@ -23,14 +23,14 @@ export function SocialLinks({
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn("underline decoration-current/30 underline-offset-4 hover:decoration-current", itemClassName)}
+              className={cn("touch-target underline decoration-line underline-offset-4 hover:decoration-current", itemClassName)}
             >
               {link.label}
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
         ) : (
-          <li key={link.platform} className={cn("opacity-60", itemClassName)}>
+          <li key={link.platform} className={cn("touch-target gap-1 text-muted", itemClassName)}>
             {link.label} <span className="text-sm">— coming soon</span>
           </li>
         ),

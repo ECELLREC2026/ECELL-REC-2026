@@ -1,32 +1,60 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import type { Member } from "@/content/types";
+import { cn } from "@/lib/cn";
 
-/** Portrait, name, role and optional social links. */
+/** Up to two initials: from the name, or from the role while the name is a placeholder. */
+function initials(member: Member) {
+  const source = member.placeholder ? member.role : member.name;
+  return source
+    .split(/\s+/)
+    .filter((w) => /^[A-Za-z]/.test(w))
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join("");
+}
+
+/**
+ * Portrait, name, role and optional social links.
+ * Portraits are tinted violet and return to full colour on hover or focus,
+ * so photos taken anywhere still look like one set. Without a photo the
+ * frame shows initials on deep violet, in the same 4:5 box.
+ */
 export function MemberCard({ member, index }: { member: Member; index: number }) {
   const socials = member.socials?.filter((s) => s.url) ?? [];
 
   return (
-    <Reveal as="article" delay={(index % 3) * 0.05}>
-      <MediaFrame
-        image={member.image}
-        alt={member.image?.alt ?? `Portrait to be added for the ${member.role}`}
-        tone={index % 2 === 0 ? "light" : "mid"}
-        label="Portrait to be added"
-        className="aspect-[4/5] rounded-sm"
-        sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 100vw"
-      />
-      <h3 className="mt-4 text-xl font-medium tracking-[-0.02em]">{member.name}</h3>
+    <Reveal as="article" delay={(index % 3) * 0.05} className="group">
+      {/* Collage card: taped on, slightly tilted, straightens on hover/focus. */}
+      <div
+        className={cn(
+          "relative transition-transform duration-500 ease-spring group-hover:rotate-0 group-focus-within:rotate-0",
+          index % 2 ? "rotate-2" : "-rotate-2",
+        )}
+      >
+        <span aria-hidden className="absolute -top-3 left-1/2 z-10 h-6 w-20 -translate-x-1/2 -rotate-3 bg-sand" />
+        <MediaFrame
+          image={member.image}
+          alt={member.image?.alt ?? `Portrait to be added for the ${member.role}`}
+          tone="dark"
+          tint
+          monogram={member.image ? undefined : initials(member)}
+          label="Portrait to be added"
+          className="aspect-[4/5] rounded-card"
+          sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 100vw"
+        />
+      </div>
+      <h3 className="mt-6 text-heading">{member.name}</h3>
       <p className="text-muted">{member.role}</p>
       {socials.length > 0 && (
-        <ul className="mt-2 flex flex-wrap gap-4 text-sm">
+        <ul className="mt-1 flex flex-wrap gap-x-4 text-sm">
           {socials.map((s) => (
             <li key={s.platform}>
               <a
                 href={s.url!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
+                className="touch-target underline decoration-line underline-offset-4 hover:decoration-ink"
               >
                 {s.label}
                 <span className="sr-only"> — {member.name} (opens in a new tab)</span>

@@ -16,14 +16,14 @@ export default function InitiativesPage() {
   return (
     <>
       <PageHero
-        titleLines={[`${initiatives.length} ways to`, "work on an idea."]}
+        titleLines={[`${initiatives.length} ways to`, "work on an idea"]}
         intro="Each initiative covers a different stage, from finding a problem to pitching a prototype. Here's what happens in each one, who it's for and what you leave with."
       >
         <nav aria-label="Initiatives on this page">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {initiatives.map((item) => (
               <li key={item.id}>
-                <a href={`#${item.id}`} className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+                <a href={`#${item.id}`} className="underline decoration-line underline-offset-4 hover:decoration-ink">
                   {item.title}
                 </a>
               </li>
@@ -40,7 +40,7 @@ export default function InitiativesPage() {
               <article
                 key={item.id}
                 id={item.id}
-                className="grid scroll-mt-24 gap-8 border-t border-ink/15 py-16 md:py-24 lg:grid-cols-12 lg:gap-12"
+                className="grid scroll-mt-24 gap-8 py-16 md:py-24 lg:grid-cols-12 lg:gap-12"
               >
                 <Reveal className={cn("lg:col-span-6", flip && "lg:order-2 lg:col-start-7")}>
                   <MediaFrame
@@ -55,9 +55,9 @@ export default function InitiativesPage() {
 
                 <Reveal delay={0.08} className={cn("lg:col-span-5", flip ? "lg:order-1" : "lg:col-start-8")}>
                   <p className="text-muted">{item.category}</p>
-                  <h2 className="mt-2 text-title font-medium tracking-[-0.03em]">{item.title}</h2>
+                  <h2 className="mt-2 text-title font-extrabold uppercase">{item.title}</h2>
                   <p className="mt-4 text-lead">{item.summary}</p>
-                  <dl className="mt-8 space-y-4 border-t border-ink/15 pt-6">
+                  <dl className="mt-8 space-y-4 pt-6">
                     <div>
                       <dt className="text-sm font-medium">What happens</dt>
                       <dd className="mt-1 text-muted">{item.whatHappens}</dd>

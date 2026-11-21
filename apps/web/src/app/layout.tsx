@@ -1,19 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Space_Grotesk } from "next/font/google";
+import { Barlow_Condensed, Inter_Tight } from "next/font/google";
 import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const display = Space_Grotesk({
+const display = Barlow_Condensed({
   subsets: ["latin"],
+  weight: ["600", "700", "800"],
   variable: "--font-display-family",
   display: "swap",
 });
 
-const body = DM_Sans({
+const body = Inter_Tight({
   subsets: ["latin"],
   variable: "--font-body-family",
   display: "swap",
@@ -49,9 +51,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf8f5",
+  themeColor: "#dac4ff",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -64,6 +67,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
+        <SmoothScroll />
         <MotionProvider>
           <Header />
           <main id="main" tabIndex={-1} className="outline-none">

@@ -16,14 +16,14 @@ export default function EventsPage() {
   return (
     <>
       <PageHero
-        titleLines={["Pitches, sessions", "and workshops."]}
+        titleLines={["Pitches, sessions", "and workshops"]}
         intro="Events for students who want to start something — from pitching an idea to a jury to learning how startup funding works."
       >
         <nav aria-label="Events on this page">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {pastEvents.map((e) => (
               <li key={e.id}>
-                <a href={`#${e.id}`} className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+                <a href={`#${e.id}`} className="underline decoration-line underline-offset-4 hover:decoration-ink">
                   {e.title}
                 </a>
               </li>
@@ -32,9 +32,9 @@ export default function EventsPage() {
         </nav>
       </PageHero>
 
-      <section aria-labelledby="upcoming-heading" className="border-t border-ink/10 bg-sand py-16 md:py-24">
+      <section aria-labelledby="upcoming-heading" className="bg-sand py-16 md:py-24">
         <div className="container-x">
-          <h2 id="upcoming-heading" className="text-title font-medium tracking-[-0.03em]">
+          <h2 id="upcoming-heading" className="text-title font-extrabold uppercase">
             Upcoming
           </h2>
           {upcomingEvents.length > 0 ? (
@@ -47,7 +47,7 @@ export default function EventsPage() {
             </ul>
           ) : (
             <div className="mt-6 max-w-xl">
-              <p className="text-lead text-ink/80">
+              <p className="text-lead text-ink-soft">
                 No events are scheduled right now. New events will be listed
                 here with dates and registration links.
               </p>
@@ -61,7 +61,7 @@ export default function EventsPage() {
 
       <section aria-labelledby="past-heading" className="bg-paper py-16 md:py-24">
         <div className="container-x">
-          <h2 id="past-heading" className="text-title font-medium tracking-[-0.03em]">
+          <h2 id="past-heading" className="text-title font-extrabold uppercase">
             Past events
           </h2>
           <div className="mt-12 space-y-24">
@@ -73,7 +73,7 @@ export default function EventsPage() {
       </section>
 
       <FinalCta
-        title="Suggest a speaker or topic."
+        title="Suggest a speaker or topic"
         body="Tell us who you'd like to hear from or what you'd like to learn. Many sessions start as student suggestions."
         buttonLabel="Send a suggestion"
         subject="Event suggestion for E-Cell REC"

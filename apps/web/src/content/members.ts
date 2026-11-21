@@ -28,7 +28,10 @@ export const memberGroups: MemberGroup[] = [
  * PLACEHOLDER profiles. The official team has not been announced yet.
  *
  * To add a real member:
- *  1. Put their photo in `apps/web/public/images/members/` (4:5 ratio works best).
+ *  1. Put their photo in `apps/web/public/images/members/`. Keep the set
+ *     consistent: portrait 4:5, at least 800×1000px, head and shoulders,
+ *     face roughly centred, plain or uncluttered background. The site tints
+ *     portraits violet (full colour on hover), so lighting needn't match.
  *  2. Replace an entry below with their name, role and
  *     `image: { src: "/images/members/name.jpg", alt: "Portrait of Name" }`.
  *  3. Optionally add `socials`, e.g.

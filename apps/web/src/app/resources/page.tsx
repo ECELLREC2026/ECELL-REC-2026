@@ -15,19 +15,19 @@ export default function ResourcesPage() {
   return (
     <>
       <PageHero
-        titleLines={["Where to learn", "the basics."]}
+        titleLines={["Where to learn", "the basics"]}
         intro="Notes on startup funding from a recent session on campus, plus guides, books, government programs and tools we recommend. External links go to sites E-Cell REC isn't affiliated with."
       >
         <nav aria-label="Resource categories">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
-              <a href="#funding-essentials" className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+              <a href="#funding-essentials" className="underline decoration-line underline-offset-4 hover:decoration-ink">
                 Funding essentials
               </a>
             </li>
             {resourceCategories.map((c) => (
               <li key={c.id}>
-                <a href={`#${c.id}`} className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+                <a href={`#${c.id}`} className="underline decoration-line underline-offset-4 hover:decoration-ink">
                   {c.title}
                 </a>
               </li>
@@ -44,17 +44,17 @@ export default function ResourcesPage() {
               key={c.id}
               id={c.id}
               aria-labelledby={`${c.id}-title`}
-              className="grid scroll-mt-24 gap-8 border-t border-ink pt-8 lg:grid-cols-12"
+              className="grid scroll-mt-24 gap-8 pt-8 lg:grid-cols-12"
             >
               <div className="lg:col-span-4">
-                <h2 id={`${c.id}-title`} className="text-heading font-medium tracking-[-0.02em]">
+                <h2 id={`${c.id}-title`} className="text-heading font-medium">
                   {c.title}
                 </h2>
                 <p className="mt-2 max-w-xs text-muted">{c.description}</p>
               </div>
               <ul className="lg:col-span-8">
                 {c.resources.map((r) => (
-                  <li key={r.id} className="border-b border-ink/15 first:pt-0 last:border-b-0">
+                  <li key={r.id} className="first:pt-0">
                     <a
                       href={r.url}
                       target="_blank"
@@ -63,7 +63,7 @@ export default function ResourcesPage() {
                     >
                       <span>
                         <span className="flex flex-wrap items-baseline gap-x-3">
-                          <span className="font-display text-xl font-medium group-hover:text-iris">
+                          <span className="font-display text-xl font-medium group-hover:text-accent">
                             {r.title}
                           </span>
                           <span className="text-sm text-muted">
@@ -74,7 +74,7 @@ export default function ResourcesPage() {
                       </span>
                       <ArrowUpRight
                         aria-hidden
-                        className="hidden size-5 transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-iris sm:block"
+                        className="hidden size-5 transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent sm:block"
                       />
                       <span className="sr-only">(opens in a new tab)</span>
                     </a>

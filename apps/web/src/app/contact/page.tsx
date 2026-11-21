@@ -3,6 +3,7 @@ import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextLink } from "@/components/ui/ButtonLink";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { CopyButton } from "@/components/ui/CopyButton";
 import { mailto, site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -42,21 +43,23 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        titleLines={["Contact", "E-Cell REC."]}
+        titleLines={["Contact", "E-Cell REC"]}
         intro="The fastest way to reach us is email. Tell us who you are and what you'd like to do, and we'll reply."
       />
 
-      {/* Contact details */}
-      <section className="border-t border-ink/10 bg-paper py-16 md:py-24">
+      <section className="bg-paper py-16 md:py-24">
         <div className="container-x grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
             <h2 className="text-sm font-sans font-medium text-muted">Email</h2>
             <a
               href={mailto()}
-              className="mt-4 inline-block break-all font-display text-[clamp(1.75rem,4.4vw,3.5rem)] font-medium leading-tight tracking-[-0.03em] underline decoration-ink/20 decoration-2 underline-offset-8 transition-colors hover:decoration-iris"
+              className="mt-4 inline-block break-all font-display text-[clamp(1.75rem,4.4vw,3.5rem)] font-medium leading-tight underline decoration-line decoration-2 underline-offset-8 transition-colors hover:decoration-accent"
             >
               {site.contact.email}
             </a>
+            <div className="mt-6">
+              <CopyButton text={site.contact.email} label="Copy address" />
+            </div>
           </div>
           <div className="md:col-span-3">
             <h2 className="text-sm font-sans font-medium text-muted">Address</h2>
@@ -77,25 +80,22 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Ways to get involved */}
       <section id="join" className="scroll-mt-20 bg-sand py-24 md:py-32">
         <div className="container-x">
-          <h2 className="max-w-[18ch] text-title font-medium tracking-[-0.03em]">Ways to get involved</h2>
+          <h2 className="max-w-[18ch] text-title font-extrabold uppercase">Ways to get involved</h2>
           <p className="mt-4 max-w-xl text-lg text-muted">
-            Each link opens an email with the subject filled in, so we know what
-            you&apos;re writing about.
+            Each link opens an email with the subject filled in.
           </p>
-          <ul className="mt-16 grid border-t border-ink/15 md:grid-cols-2">
+          <ul className="mt-16 grid gap-x-12 gap-y-12 md:grid-cols-2">
             {waysToJoin.map((w, i) => (
               <Reveal
                 as="li"
                 key={w.title}
                 delay={(i % 2) * 0.06}
-                className="border-b border-ink/15 py-8 md:odd:border-r md:odd:pr-12 md:even:pl-12"
               >
-                <h3 className="text-heading font-medium tracking-[-0.02em]">{w.title}</h3>
+                <h3 className="text-heading font-medium">{w.title}</h3>
                 <p className="mt-2 max-w-md text-muted">{w.body}</p>
-                <TextLink href={mailto(w.subject)} className="mt-6 text-iris">
+                <TextLink href={mailto(w.subject)} className="mt-6 text-accent">
                   {w.cta}
                 </TextLink>
               </Reveal>

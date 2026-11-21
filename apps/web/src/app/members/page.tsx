@@ -15,11 +15,11 @@ export default function MembersPage() {
   return (
     <>
       <PageHero
-        titleLines={["The team that runs", "E-Cell REC."]}
+        titleLines={["The team that runs", "E-Cell REC"]}
         intro="Faculty coordinators guide the cell. Student leaders and the core team plan and run every event, workshop and program."
       >
         {hasPlaceholders && (
-          <p className="border-l-2 border-iris pl-4 text-muted">
+          <p className="text-muted">
             The official team hasn&apos;t been announced yet. The profiles below
             show the roles and will be updated with names and photos.
           </p>
@@ -34,12 +34,12 @@ export default function MembersPage() {
             <section
               key={group.id}
               aria-labelledby={`group-${group.id}`}
-              className="border-t border-ink/10 py-16 md:py-24"
+              className="py-16 md:py-24"
             >
               <div className="container-x grid gap-12 lg:grid-cols-12">
                 <div className="lg:col-span-3">
                   <div className="lg:sticky lg:top-32">
-                    <h2 id={`group-${group.id}`} className="text-heading font-medium tracking-[-0.02em]">
+                    <h2 id={`group-${group.id}`} className="text-heading font-medium">
                       {group.title}
                     </h2>
                     <p className="mt-2 max-w-xs text-muted">{group.description}</p>

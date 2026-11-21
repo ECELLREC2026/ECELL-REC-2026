@@ -21,9 +21,9 @@ export function EventCard({ event, index = 0 }: { event: EventItem; index?: numb
         {event.category}
         {event.isSample && " · Sample listing"}
       </p>
-      <h3 className="mt-2 text-heading font-medium tracking-[-0.02em]">{event.title}</h3>
-      <p className="mt-2 text-ink/80">{event.summary}</p>
-      <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 border-t border-ink/15 pt-4 text-sm">
+      <h3 className="mt-2 text-heading font-medium">{event.title}</h3>
+      <p className="mt-2 text-ink-soft">{event.summary}</p>
+      <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 pt-4 text-sm">
         <dt className="text-muted">When</dt>
         <dd>{date.full}</dd>
         <dt className="text-muted">Where</dt>

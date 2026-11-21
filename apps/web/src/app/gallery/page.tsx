@@ -12,7 +12,7 @@ export default function GalleryPage() {
   return (
     <>
       <PageHero
-        titleLines={["Photos from", "our sessions."]}
+        titleLines={["Photos from", "our sessions"]}
         intro="Photographs from the Funding Essentials for Student Startups session on 29 August 2026. Photos from more events will be added as they're collected."
       />
       <section aria-label="Photo gallery" className="bg-paper pb-24 md:pb-32">
