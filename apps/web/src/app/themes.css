@@ -1,0 +1,179 @@
+/* ------------------------------------------------------------------
+   Colour themes for comparison. Same tokens, same design: each theme only
+   swaps the values of the colour tokens in globals.css (and the .on-dark
+   overrides for violet bands). The default, Ultraviolet, lives in
+   globals.css; these apply via <html data-theme="...">, set by ThemeSwitcher.
+   Every text pair passes WCAG AA (muted only on paper and sand, as before).
+   Once a palette is chosen, copy its values into globals.css and delete
+   this file and ThemeSwitcher.
+   ------------------------------------------------------------------ */
+
+@layer base {
+  /* Lilac mist: Paler and airier, plum bands */
+  [data-theme="lilac"] {
+    --color-paper: oklch(0.92 0.05 305);
+    --color-sand: oklch(0.98 0.012 305);
+    --color-stone: oklch(0.86 0.07 305);
+    --color-line: oklch(0.76 0.08 305);
+    --color-charcoal: oklch(0.32 0.11 310);
+    --color-orchid: oklch(0.8 0.11 350);
+    --color-periwinkle: oklch(0.83 0.08 280);
+    --color-ink: oklch(0.28 0.1 305);
+    --color-ink-soft: oklch(0.36 0.09 305);
+    --color-muted: oklch(0.44 0.08 305);
+    --color-accent: oklch(0.45 0.17 310);
+    --color-on-accent: oklch(0.98 0.012 305);
+    --color-onyx: oklch(0.28 0.1 305);
+  }
+  [data-theme="lilac"] .on-dark {
+    --color-muted: oklch(0.86 0.05 310);
+    --color-ink-soft: oklch(0.92 0.035 310);
+    --color-line: oklch(0.45 0.1 310);
+    --color-accent: oklch(0.88 0.07 320);
+    --color-on-accent: oklch(0.28 0.1 305);
+  }
+
+  /* Grape soda: Louder, more saturated */
+  [data-theme="grape"] {
+    --color-paper: oklch(0.8 0.12 305);
+    --color-sand: oklch(0.96 0.025 305);
+    --color-stone: oklch(0.73 0.14 305);
+    --color-line: oklch(0.66 0.14 305);
+    --color-charcoal: oklch(0.27 0.14 298);
+    --color-orchid: oklch(0.78 0.16 345);
+    --color-periwinkle: oklch(0.8 0.1 250);
+    --color-ink: oklch(0.22 0.13 298);
+    --color-ink-soft: oklch(0.28 0.13 298);
+    --color-muted: oklch(0.35 0.12 298);
+    --color-accent: oklch(0.38 0.2 298);
+    --color-on-accent: oklch(0.96 0.025 305);
+    --color-onyx: oklch(0.22 0.13 298);
+  }
+  [data-theme="grape"] .on-dark {
+    --color-muted: oklch(0.84 0.08 305);
+    --color-ink-soft: oklch(0.9 0.06 305);
+    --color-line: oklch(0.4 0.15 298);
+    --color-accent: oklch(0.83 0.12 330);
+    --color-on-accent: oklch(0.22 0.13 298);
+  }
+
+  /* Plum dusk: Dusty and muted, rose pops */
+  [data-theme="plum"] {
+    --color-paper: oklch(0.85 0.045 320);
+    --color-sand: oklch(0.96 0.015 320);
+    --color-stone: oklch(0.79 0.055 320);
+    --color-line: oklch(0.71 0.06 320);
+    --color-charcoal: oklch(0.29 0.07 320);
+    --color-orchid: oklch(0.78 0.08 10);
+    --color-periwinkle: oklch(0.79 0.05 280);
+    --color-ink: oklch(0.26 0.06 320);
+    --color-ink-soft: oklch(0.33 0.06 320);
+    --color-muted: oklch(0.41 0.05 320);
+    --color-accent: oklch(0.42 0.12 330);
+    --color-on-accent: oklch(0.96 0.015 320);
+    --color-onyx: oklch(0.26 0.06 320);
+  }
+  [data-theme="plum"] .on-dark {
+    --color-muted: oklch(0.83 0.04 320);
+    --color-ink-soft: oklch(0.9 0.03 320);
+    --color-line: oklch(0.42 0.06 320);
+    --color-accent: oklch(0.85 0.07 350);
+    --color-on-accent: oklch(0.26 0.06 320);
+  }
+
+  /* Iris: Cooler, blue-violet */
+  [data-theme="iris"] {
+    --color-paper: oklch(0.86 0.07 280);
+    --color-sand: oklch(0.965 0.016 280);
+    --color-stone: oklch(0.79 0.085 280);
+    --color-line: oklch(0.71 0.09 280);
+    --color-charcoal: oklch(0.29 0.12 275);
+    --color-orchid: oklch(0.78 0.11 315);
+    --color-periwinkle: oklch(0.82 0.09 230);
+    --color-ink: oklch(0.26 0.11 275);
+    --color-ink-soft: oklch(0.33 0.1 275);
+    --color-muted: oklch(0.41 0.09 275);
+    --color-accent: oklch(0.43 0.18 275);
+    --color-on-accent: oklch(0.965 0.016 280);
+    --color-onyx: oklch(0.26 0.11 275);
+  }
+  [data-theme="iris"] .on-dark {
+    --color-muted: oklch(0.84 0.06 280);
+    --color-ink-soft: oklch(0.9 0.04 280);
+    --color-line: oklch(0.42 0.11 275);
+    --color-accent: oklch(0.86 0.08 280);
+    --color-on-accent: oklch(0.26 0.11 275);
+  }
+
+  /* Cloud & ink: Neutral: cloud white, near-black, one purple */
+  [data-theme="cloud"] {
+    --color-paper: oklch(0.975 0.005 300);
+    --color-sand: oklch(0.935 0.01 300);
+    --color-stone: oklch(0.89 0.014 300);
+    --color-line: oklch(0.8 0.018 300);
+    --color-charcoal: oklch(0.17 0.015 295);
+    --color-orchid: oklch(0.74 0.13 300);
+    --color-periwinkle: oklch(0.88 0.04 300);
+    --color-ink: oklch(0.17 0.015 295);
+    --color-ink-soft: oklch(0.3 0.02 295);
+    --color-muted: oklch(0.43 0.025 295);
+    --color-accent: oklch(0.47 0.2 295);
+    --color-on-accent: oklch(0.985 0.004 300);
+    --color-onyx: oklch(0.17 0.015 295);
+  }
+  [data-theme="cloud"] .on-dark {
+    --color-muted: oklch(0.8 0.015 300);
+    --color-ink-soft: oklch(0.9 0.01 300);
+    --color-line: oklch(0.35 0.02 295);
+    --color-accent: oklch(0.8 0.1 300);
+    --color-on-accent: oklch(0.17 0.015 295);
+  }
+
+  /* Smoke & violet: Neutral: grey-lilac page, black bands, deep violet pops */
+  [data-theme="smoke"] {
+    --color-paper: oklch(0.92 0.012 300);
+    --color-sand: oklch(0.985 0.004 300);
+    --color-stone: oklch(0.86 0.016 300);
+    --color-line: oklch(0.76 0.02 300);
+    --color-charcoal: oklch(0.14 0.01 300);
+    --color-orchid: oklch(0.8 0.09 300);
+    --color-periwinkle: oklch(0.9 0.03 290);
+    --color-ink: oklch(0.16 0.012 300);
+    --color-ink-soft: oklch(0.28 0.015 300);
+    --color-muted: oklch(0.41 0.02 300);
+    --color-accent: oklch(0.4 0.17 300);
+    --color-on-accent: oklch(0.985 0.004 300);
+    --color-onyx: oklch(0.16 0.012 300);
+  }
+  [data-theme="smoke"] .on-dark {
+    --color-muted: oklch(0.78 0.015 300);
+    --color-ink-soft: oklch(0.88 0.01 300);
+    --color-line: oklch(0.33 0.015 300);
+    --color-accent: oklch(0.84 0.08 300);
+    --color-on-accent: oklch(0.14 0.01 300);
+  }
+
+  /* Monochrome: Neutral: black, white, grey — purple only in links */
+  [data-theme="mono"] {
+    --color-paper: oklch(0.97 0 0);
+    --color-sand: oklch(0.92 0.003 300);
+    --color-stone: oklch(0.87 0.004 300);
+    --color-line: oklch(0.78 0.005 300);
+    --color-charcoal: oklch(0.13 0.004 300);
+    --color-orchid: oklch(0.84 0.004 300);
+    --color-periwinkle: oklch(0.92 0.003 300);
+    --color-ink: oklch(0.13 0.004 300);
+    --color-ink-soft: oklch(0.27 0.005 300);
+    --color-muted: oklch(0.42 0.006 300);
+    --color-accent: oklch(0.44 0.19 298);
+    --color-on-accent: oklch(0.985 0 0);
+    --color-onyx: oklch(0.13 0.004 300);
+  }
+  [data-theme="mono"] .on-dark {
+    --color-muted: oklch(0.78 0.004 300);
+    --color-ink-soft: oklch(0.88 0.003 300);
+    --color-line: oklch(0.33 0.005 300);
+    --color-accent: oklch(0.82 0.09 300);
+    --color-on-accent: oklch(0.13 0.004 300);
+  }
+}

@@ -5,6 +5,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
+import { themeBootScript } from "@/components/ui/themes";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -59,7 +61,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body id="top">
         <a
           href="#main"
@@ -74,6 +79,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             {children}
           </main>
           <Footer />
+          <ThemeSwitcher />
         </MotionProvider>
       </body>
     </html>

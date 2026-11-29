@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./themes.css";
 
 /* ------------------------------------------------------------------
    Design tokens — E-Cell REC · soft ultraviolet, sticker-pop
