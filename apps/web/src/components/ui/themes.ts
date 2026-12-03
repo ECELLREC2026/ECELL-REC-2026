@@ -1,5 +1,5 @@
 /** Colour themes for comparison; values mirror app/themes.css. */
-
+// we chose plum or smoky...i think smoky is the right fit but plum is more duky but i like the lilac and grape more, pop of color, but without a doubt..smoky is the only option we have because it's professional, less of an accent color the pirple was, moreover everyone wants a professional look so we gonna give em smoky even though by argument, i love pop of colors
 // Swatches: paper, sand, charcoal, orchid, periwinkle, accent.
 export const themes = [
   { id: "ultraviolet", label: "Ultraviolet", note: "The current palette", swatch: ["oklch(0.86 0.09 300)", "oklch(0.965 0.02 300)", "oklch(0.3 0.13 292)", "oklch(0.76 0.13 340)", "oklch(0.78 0.1 268)", "oklch(0.42 0.19 293)"] },
