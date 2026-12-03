@@ -1,4 +1,5 @@
 /** Colour themes for comparison; values mirror app/themes.css. */
+//any choice of colors, make a comment before u change anything...or create a pull request before merging, get approval
 // we chose plum or smoky...i think smoky is the right fit but plum is more duky but i like the lilac and grape more, pop of color, but without a doubt..smoky is the only option we have because it's professional, less of an accent color the pirple was, moreover everyone wants a professional look so we gonna give em smoky even though by argument, i love pop of colors
 // Swatches: paper, sand, charcoal, orchid, periwinkle, accent.
 export const themes = [
