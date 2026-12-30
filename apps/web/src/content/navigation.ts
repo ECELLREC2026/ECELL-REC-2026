@@ -4,7 +4,6 @@ import type { NavItem } from "./types";
 export const mainNav: NavItem[] = [
   { href: "/about", label: "About" },
   { href: "/members", label: "Members" },
-  { href: "/initiatives", label: "Initiatives" },
   { href: "/events", label: "Events" },
   { href: "/gallery", label: "Gallery" },
   { href: "/resources", label: "Resources" },

@@ -15,26 +15,26 @@ export const metadata: Metadata = {
 const waysToJoin = [
   {
     title: "Become a member",
-    body: "Join the team that plans and runs E-Cell events. Tell us your branch, year and which team interests you: events, design, marketing, tech, outreach, content or operations.",
-    subject: "I'd like to join E-Cell REC",
-    cta: "Email about membership",
+    body: "Join the team that plans and runs E-Cell events. Tell us which team interests you: events, design, marketing, tech, outreach, content or operations.",
+    href: site.joinHref,
+    cta: "Fill in the membership form",
   },
   {
     title: "Volunteer at an event",
     body: "Help with registration, logistics or hosting at a single event — a good way to see how E-Cell works before joining the team.",
-    subject: "Volunteering at E-Cell REC events",
+    href: mailto("Volunteering at E-Cell REC events"),
     cta: "Email about volunteering",
   },
   {
     title: "Mentor or speak",
     body: "For founders, alumni and professionals willing to give a talk, judge a competition or mentor a student team.",
-    subject: "Mentoring / speaking at E-Cell REC",
+    href: mailto("Mentoring / speaking at E-Cell REC"),
     cta: "Email about mentoring",
   },
   {
     title: "Partner with us",
     body: "For organisations, incubators and student communities interested in co-hosting events or supporting programs.",
-    subject: "Partnership with E-Cell REC",
+    href: mailto("Partnership with E-Cell REC"),
     cta: "Email about partnerships",
   },
 ];
@@ -84,7 +84,7 @@ export default function ContactPage() {
         <div className="container-x">
           <h2 className="max-w-[18ch] text-title font-extrabold uppercase">Ways to get involved</h2>
           <p className="mt-4 max-w-xl text-lg text-muted">
-            Each link opens an email with the subject filled in.
+            Join through the form, or email us about anything else.
           </p>
           <ul className="mt-16 grid gap-x-12 gap-y-12 md:grid-cols-2">
             {waysToJoin.map((w, i) => (
@@ -95,7 +95,7 @@ export default function ContactPage() {
               >
                 <h3 className="text-heading font-medium">{w.title}</h3>
                 <p className="mt-2 max-w-md text-muted">{w.body}</p>
-                <TextLink href={mailto(w.subject)} className="mt-6 text-accent">
+                <TextLink href={w.href} className="mt-6 text-accent">
                   {w.cta}
                 </TextLink>
               </Reveal>

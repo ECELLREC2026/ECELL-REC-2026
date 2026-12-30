@@ -37,7 +37,7 @@ export const faqCategories: FaqCategory[] = [
         id: "how-to-join",
         question: "How do I join E-Cell REC?",
         answer:
-          "Recruitment drives are announced on our official channels. You can also reach out through the Contact page to express interest, and we'll let you know when applications open.",
+          "Select Join E-Cell at the top of any page and fill in the membership form. You don't need prior experience.",
       },
       {
         id: "time-commitment",

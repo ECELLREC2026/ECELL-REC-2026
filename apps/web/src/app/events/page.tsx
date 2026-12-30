@@ -9,7 +9,7 @@ import { pastEvents, upcomingEvents } from "@/content/events";
 export const metadata: Metadata = {
   title: "Events",
   description:
-    "Events at Raghu Engineering College for student entrepreneurs, including the Eureka! Road to Enterprise 2026 pitching competition and the Funding Essentials for Student Startups session.",
+    "Events at Raghu Engineering College for student entrepreneurs, including Build & Deploy, Ideathon 5.0, Brand Your Startup and Eureka! Road to Enterprise 2026.",
 };
 
 export default function EventsPage() {
@@ -17,7 +17,7 @@ export default function EventsPage() {
     <>
       <PageHero
         titleLines={["Pitches, sessions", "and workshops"]}
-        intro="Events for students who want to start something — from pitching an idea to a jury to learning how startup funding works."
+        intro="Events for students who want to start something — from pitching an idea to a jury to deploying a working project."
       >
         <nav aria-label="Events on this page">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">

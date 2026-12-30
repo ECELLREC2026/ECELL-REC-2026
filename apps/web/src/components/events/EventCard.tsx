@@ -1,3 +1,4 @@
+import { EventPoster } from "@/components/events/EventPoster";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { MediaFrame } from "@/components/ui/MediaFrame";
@@ -9,14 +10,18 @@ export function EventCard({ event, index = 0 }: { event: EventItem; index?: numb
   const date = formatEventDate(event);
   return (
     <Reveal as="article" delay={index * 0.06} className="flex h-full flex-col">
-      <MediaFrame
-        image={event.image}
-        alt={event.image?.alt ?? `Placeholder image for ${event.title}`}
-        tone={event.tone}
-        label={`Photo: ${event.title}`}
-        className="aspect-[4/3] rounded-sm"
-        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-      />
+      {event.poster ? (
+        <EventPoster poster={event.poster} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
+      ) : (
+        <MediaFrame
+          image={event.image}
+          alt={event.image?.alt ?? `Placeholder image for ${event.title}`}
+          tone={event.tone}
+          label={`Photo: ${event.title}`}
+          className="aspect-[4/3] rounded-sm"
+          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+        />
+      )}
       <p className="mt-6 text-sm text-muted">
         {event.category}
         {event.isSample && " · Sample listing"}

@@ -6,25 +6,16 @@ import { memberGroups, members } from "@/content/members";
 
 export const metadata: Metadata = {
   title: "Members",
-  description: "The faculty coordinators, leadership and core team behind E-Cell REC.",
+  description: "The faculty advisor, advisory board and core team behind E-Cell REC.",
 };
 
 export default function MembersPage() {
-  const hasPlaceholders = members.some((m) => m.placeholder);
-
   return (
     <>
       <PageHero
         titleLines={["The team that runs", "E-Cell REC"]}
-        intro="Faculty coordinators guide the cell. Student leaders and the core team plan and run every event, workshop and program."
-      >
-        {hasPlaceholders && (
-          <p className="text-muted">
-            The faculty coordinators haven&apos;t been announced yet. Their names
-            and photos will be added here.
-          </p>
-        )}
-      </PageHero>
+        intro="The faculty advisor and advisory board guide the cell. The core team plans and runs every event, workshop and program."
+      />
 
       <div className="bg-paper">
         {memberGroups.map((group) => {
@@ -56,8 +47,7 @@ export default function MembersPage() {
 
       <FinalCta
         title="Want to join the team?"
-        body="Tell us your name, branch, year and which team interests you — events, design, marketing, tech, outreach, content or operations. We'll contact you when recruitment opens."
-        subject="Interested in joining the E-Cell REC team"
+        body="Fill in the membership form with your skills and interests. You don't need prior experience."
       />
     </>
   );

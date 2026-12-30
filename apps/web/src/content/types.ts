@@ -15,9 +15,13 @@ export type ImageAsset = {
   alt: string;
 };
 
+/** A poster, shown whole, so its real size in pixels is needed. */
+export type PosterAsset = ImageAsset & { width: number; height: number };
+
 export type SocialPlatform =
   | "instagram"
   | "linkedin"
+  | "whatsapp"
   | "x"
   | "youtube"
   | "github"
@@ -35,7 +39,7 @@ export type NavItem = {
   label: string;
 };
 
-export type MemberGroupId = "faculty" | "leadership" | "core";
+export type MemberGroupId = "faculty" | "advisory" | "core";
 
 export type MemberGroup = {
   id: MemberGroupId;
@@ -54,31 +58,6 @@ export type Member = {
   socials?: SocialLink[];
   /** Marks placeholder entries so they are easy to find and replace. */
   placeholder?: boolean;
-};
-
-export type InitiativeCategory =
-  | "Workshop"
-  | "Speaker Series"
-  | "Competition"
-  | "Program"
-  | "Mentorship"
-  | "Ecosystem";
-
-export type Initiative = {
-  id: string;
-  title: string;
-  category: InitiativeCategory;
-  /** One sentence: what this is. */
-  summary: string;
-  /** What actually happens in a session. */
-  whatHappens: string;
-  /** Who should come. */
-  forWho: string;
-  /** What a participant leaves with. */
-  outcome: string;
-  tone: Tone;
-  image?: ImageAsset;
-  featured?: boolean;
 };
 
 export type EventStatus = "upcoming" | "past";
@@ -116,6 +95,8 @@ export type EventItem = {
   highlights?: { heading: string; items: string[] };
   /** Ranked results for competitions. */
   results?: { place: string; name: string; teamLead: string }[];
+  /** Event poster, shown uncropped. */
+  poster?: PosterAsset;
   /** Event photographs. The first one is used as the cover. */
   photos?: ImageAsset[];
   /** Shown beneath the details, e.g. which facts are still being confirmed. */

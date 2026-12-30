@@ -6,22 +6,23 @@ import type { Member, MemberGroup } from "./types";
 export const memberGroups: MemberGroup[] = [
   {
     id: "faculty",
-    title: "Faculty",
+    title: "Faculty advisor",
     description: "Guiding the cell and connecting it with the college and IIC.",
   },
   {
-    id: "leadership",
-    title: "Leadership",
-    description: "Core team 2026–27",
+    id: "advisory",
+    title: "Advisory board",
   },
   {
     id: "core",
     title: "Core team",
+    description: "2026–27",
   },
 ];
 
 /**
- * Student team for 2026–27. The faculty coordinators are still PLACEHOLDERS.
+ * Core team for 2026–27. Faculty and advisory board titles are as printed on
+ * raghuenggcollege.com (/iic and /our-leaders).
  *
  * To add a real member:
  *  1. Put their photo in `apps/web/public/images/members/`. Keep the set
@@ -32,17 +33,47 @@ export const memberGroups: MemberGroup[] = [
  *     `image: { src: "/images/members/name.jpg", alt: "Portrait of Name" }`.
  *  3. Optionally add `socials`, e.g.
  *     `[{ platform: "linkedin", label: "LinkedIn", url: "https://..." }]`.
+ *     LinkedIn shows as a button on the photo.
  *  4. Remove `placeholder: true`.
  */
 export const members: Member[] = [
-  { id: "faculty-1", name: "To be announced", role: "Faculty Coordinator", group: "faculty", placeholder: true },
-  { id: "faculty-2", name: "To be announced", role: "Faculty Coordinator", group: "faculty", placeholder: true },
+  {
+    id: "kiran-kumar",
+    name: "Dr. G. Kiran Kumar",
+    role: "Faculty Advisor",
+    group: "faculty",
+    bio: "HOD, Physics, and Convener of the college's Institution's Innovation Council.",
+    image: { src: "/images/members/kiran-kumar.jpg", alt: "Portrait of Dr. G. Kiran Kumar" },
+  },
+
+  {
+    id: "raghu-kalidindi",
+    name: "Raghu Kalidindi",
+    role: "Chairman, Raghu Educational Society",
+    group: "advisory",
+    image: { src: "/images/members/raghu-kalidindi.jpg", alt: "Portrait of Raghu Kalidindi" },
+  },
+  {
+    id: "rama-devi-kalidindi",
+    name: "Rama Devi Kalidindi",
+    role: "Secretary, Raghu Educational Society",
+    group: "advisory",
+    image: { src: "/images/members/rama-devi-kalidindi.jpg", alt: "Portrait of Rama Devi Kalidindi" },
+  },
+  {
+    id: "rahul-kalidindi",
+    name: "Rahul Kalidindi",
+    role: "Vice-Chairman, Raghu Educational Society",
+    group: "advisory",
+    image: { src: "/images/members/rahul-kalidindi.jpg", alt: "Portrait of Rahul Kalidindi" },
+    socials: [{ platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/rahulkalidindi/" }],
+  },
 
   {
     id: "sai-pawan",
     name: "Sai Pawan",
     role: "President",
-    group: "leadership",
+    group: "core",
     bio: "Leading the ecosystem, enabling ideas and creating opportunities for every aspiring entrepreneur at REC.",
     image: { src: "/images/members/sai-pawan.jpg", alt: "Portrait of Sai Pawan" },
   },
@@ -50,9 +81,10 @@ export const members: Member[] = [
     id: "shazia-sadaf",
     name: "Shazia Sadaf",
     role: "Vice President",
-    group: "leadership",
+    group: "core",
     bio: "Turning ideas into initiatives so every student finds the right platform to grow.",
     image: { src: "/images/members/shazia-sadaf.jpg", alt: "Portrait of Shazia Sadaf" },
+    socials: [{ platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/shazia-sadaf-83837933a/" }],
   },
 
   {
@@ -62,6 +94,7 @@ export const members: Member[] = [
     group: "core",
     bio: "Creating experiences and connections that bring the REC entrepreneurial community together.",
     image: { src: "/images/members/uthara-jampana.jpg", alt: "Portrait of Uthara Jampana" },
+    socials: [{ platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/uthara-jampana-80932838b/" }],
   },
   {
     id: "manohar",
@@ -70,6 +103,7 @@ export const members: Member[] = [
     group: "core",
     bio: "Connecting people, ideas and initiatives, and driving the reach of our programs.",
     image: { src: "/images/members/manohar.jpg", alt: "Portrait of Manohar" },
+    socials: [{ platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/sai-manohar-pulavarthi-230061325/" }],
   },
   {
     id: "samuel",
@@ -78,6 +112,7 @@ export const members: Member[] = [
     group: "core",
     bio: "Helping students understand startups, schemes and the entrepreneurial ecosystem.",
     image: { src: "/images/members/samuel.jpg", alt: "Portrait of Samuel" },
+    socials: [{ platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/thota-samuel-19a59538a/" }],
   },
   {
     id: "rahul-patnaik",
@@ -86,6 +121,7 @@ export const members: Member[] = [
     group: "core",
     bio: "Building the digital infrastructure that keeps E-Cell REC connected and accessible.",
     image: { src: "/images/members/rahul-patnaik.jpg", alt: "Portrait of Rahul Patnaik" },
+    socials: [{ platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/rahul-patnaik-potnuru-02974b31b/" }],
   },
   {
     id: "bavana-sruthi",
@@ -94,6 +130,7 @@ export const members: Member[] = [
     group: "core",
     bio: "Shaping how students experience E-Cell online through thoughtful, usable design.",
     image: { src: "/images/members/bavana-sruthi.jpg", alt: "Portrait of Bavana Sruthi" },
+    socials: [{ platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/bavana-sruthi/" }],
   },
   {
     id: "sashank-rambarki",
@@ -110,5 +147,6 @@ export const members: Member[] = [
     group: "core",
     bio: "Bringing our biggest moments to life through motion, animation and storytelling.",
     image: { src: "/images/members/abishai.jpg", alt: "Portrait of Abishai" },
+    socials: [{ platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/abishai-yelleti/" }],
   },
 ];

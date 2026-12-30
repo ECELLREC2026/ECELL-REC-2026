@@ -6,7 +6,6 @@ import { Edge } from "@/components/ui/Edge";
 import { Sticker } from "@/components/ui/Sticker";
 
 const stickers = [
-  { href: "/initiatives", title: "What\nwe run", ring: "Initiatives", tone: "orchid" },
   { href: "/events", title: "Events", ring: "Sessions · Talks · Pitches", tone: "periwinkle" },
   { href: "/members", title: "The\nteam", ring: "Members", tone: "stone" },
   { href: "/contact", title: "Say\nhi", ring: "Contact E-Cell REC", tone: "sand" },
@@ -49,7 +48,7 @@ export function Footer() {
         </svg>
       </div>
 
-      <ul className="container-x -mt-[4vw] grid grid-cols-2 gap-4 sm:grid-cols-4 md:gap-8">
+      <ul className="container-x -mt-[4vw] grid grid-cols-3 gap-4 md:gap-8">
         {stickers.map((s) => (
           <li key={s.href}>
             <Sticker href={s.href} title={s.title} ring={s.ring} tone={s.tone} spin={120} ariaLabel={s.ring} className="mx-auto w-full max-w-[14rem]" />

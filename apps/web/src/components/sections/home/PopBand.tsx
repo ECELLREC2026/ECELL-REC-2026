@@ -19,7 +19,7 @@ export function PopBand() {
           </TextLink>
         </Reveal>
       </div>
-      <Edge shape="dip" className="-mb-px text-paper" />
+      <Edge shape="dip" className="-mb-px text-sand" />
     </section>
   );
 }

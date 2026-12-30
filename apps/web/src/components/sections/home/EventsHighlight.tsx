@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EventPoster } from "@/components/events/EventPoster";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextLink } from "@/components/ui/ButtonLink";
 import { MediaFrame } from "@/components/ui/MediaFrame";
@@ -32,15 +33,19 @@ export function EventsHighlight() {
               <Reveal as="li" key={event.id} delay={i * 0.05}>
                 <Link href={`/events#${event.id}`} className="group grid gap-6 py-8 md:grid-cols-12 md:gap-8">
                   <div className="md:col-span-3">
-                    <MediaFrame
-                      image={cover}
-                      alt={cover?.alt ?? `${event.title} — photographs to be added`}
-                      tone={event.tone}
-                      label="Photos to be added"
-                      zoomOnHover
-                      className="aspect-[4/3] rounded-sm"
-                      sizes="(min-width: 768px) 25vw, 100vw"
-                    />
+                    {event.poster ? (
+                      <EventPoster poster={event.poster} sizes="(min-width: 768px) 25vw, 100vw" />
+                    ) : (
+                      <MediaFrame
+                        image={cover}
+                        alt={cover?.alt ?? `${event.title} — photographs to be added`}
+                        tone={event.tone}
+                        label="Photos to be added"
+                        zoomOnHover
+                        className="aspect-[4/3] rounded-sm"
+                        sizes="(min-width: 768px) 25vw, 100vw"
+                      />
+                    )}
                   </div>
                   <div className="md:col-span-8 md:col-start-5">
                     <p className="text-sm text-muted">

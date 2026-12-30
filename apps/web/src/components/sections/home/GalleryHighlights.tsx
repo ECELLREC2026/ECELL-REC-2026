@@ -13,16 +13,15 @@ const layout = [
 ];
 
 export function GalleryHighlights() {
-  // Prefer the discussion shots here; the hero already shows a group photo.
-  const items = [gallery[2], gallery[1], gallery[3]].filter(Boolean).slice(0, layout.length);
+  const items = ["ideathon-group", "symposium-welcome", "team-group-photo"].flatMap((id) => gallery.filter((g) => g.id === id));
   if (items.length === 0) return null;
 
   return (
     <section className="bg-paper py-24 md:py-32">
       <div className="container-x">
         <SectionHeader
-          title="From recent sessions"
-          description="Photographs from the Funding Essentials for Student Startups session, August 2026."
+          title="From recent events"
+          description="Ideathon 5.0, an entrepreneurship symposium and the wider team."
           action={<TextLink href="/gallery">Open the gallery</TextLink>}
         />
 

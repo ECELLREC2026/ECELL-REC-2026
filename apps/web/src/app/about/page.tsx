@@ -61,8 +61,8 @@ export default function AboutPage() {
             <p className="mt-4 max-w-xl text-lg text-muted">
               E-Cell REC is a student body of Raghu Engineering College
               (Autonomous), Visakhapatnam. Recent entrepreneurship events on
-              campus, including the Eureka! pitching competition and the
-              Funding Essentials session, were organised by the college&apos;s
+              campus, including the Eureka! pitching competition, were organised
+              by the college&apos;s
               Institution&apos;s Innovation Council (IIC).
             </p>
             <TextLink href="/events" className="mt-6">

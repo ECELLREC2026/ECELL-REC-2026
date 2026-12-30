@@ -2,21 +2,22 @@ import type { ReactNode } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { Parallax } from "@/components/motion/Parallax";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { mailto } from "@/content/site";
+import { mailto, site } from "@/content/site";
 
 type FinalCtaProps = {
   title?: ReactNode;
   body?: ReactNode;
   buttonLabel?: string;
+  /** Opens an email with this subject. Without it, the button opens the membership form. */
   subject?: string;
 };
 
 /** Closing call to action: one clear next step. */
 export function FinalCta({
-  title = "Joining starts with an email",
-  body = "Tell us your name, branch and year, and what you'd like to do — organise events, design, write, build or just learn. We'll reply when recruitment opens.",
-  buttonLabel = "Email E-Cell REC",
-  subject = "I'd like to join E-Cell REC",
+  title = "Joining starts with a form",
+  body = "Tell us what you'd like to do: organise events, design, write, build or just learn. You don't need prior experience.",
+  buttonLabel = "Join E-Cell REC",
+  subject,
 }: FinalCtaProps) {
   return (
     <section className="overflow-clip bg-paper text-ink">
@@ -28,7 +29,7 @@ export function FinalCta({
         </Parallax>
         <div className="lg:col-span-4 lg:col-start-9">
           <p className="text-lg text-ink-soft">{body}</p>
-          <ButtonLink href={mailto(subject)} className="mt-8">
+          <ButtonLink href={subject ? mailto(subject) : site.joinHref} className="mt-8">
             {buttonLabel}
           </ButtonLink>
         </div>

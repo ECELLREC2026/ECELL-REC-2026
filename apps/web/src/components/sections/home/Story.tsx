@@ -3,20 +3,29 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Edge } from "@/components/ui/Edge";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { TextLink } from "@/components/ui/ButtonLink";
-import { gallery } from "@/content/gallery";
+import type { ImageAsset } from "@/content/types";
 import { cn } from "@/lib/cn";
 
+/** Cropped to 4:5 around the people, to suit the cards. */
+const photos = {
+  group: {
+    src: "/images/events/ideathon-5/group-photo.jpg",
+    alt: "Ideathon 5.0 participants and organisers gathered around a table in front of the event poster on screen",
+  },
+  pitch: {
+    src: "/images/events/ideathon-5/team-pitch.jpg",
+    alt: "A student team presents its idea on screen while two people listen from the table at Ideathon 5.0",
+  },
+} satisfies Record<string, ImageAsset>;
+
 /** A tilted photo card with a strip of tape across the top. */
-function PhotoCard({ index, className, tilt }: { index: number; className?: string; tilt: string }) {
-  const item = gallery[index];
-  if (!item) return null;
+function PhotoCard({ image, className, tilt }: { image: ImageAsset; className?: string; tilt: string }) {
   return (
     <figure className={cn("relative", tilt, className)}>
       <span aria-hidden className="absolute -top-4 left-1/2 z-10 h-8 w-28 -translate-x-1/2 rotate-[-4deg] bg-sand" />
       <MediaFrame
-        image={item.image}
-        alt={item.alt}
-        tone={item.tone}
+        image={image}
+        alt={image.alt}
         className="aspect-[4/5] rounded-card"
         sizes="(min-width: 1024px) 28vw, 60vw"
       />
@@ -25,7 +34,7 @@ function PhotoCard({ index, className, tilt }: { index: number; className?: stri
 }
 
 /**
- * Near-black band: a collage of session photos beside one big block of
+ * Near-black band: a collage of Ideathon photos beside one big block of
  * condensed copy, then a wave seam into the orchid band.
  */
 export function Story() {
@@ -34,10 +43,10 @@ export function Story() {
       <div className="container-x grid items-center gap-16 py-20 md:py-32 lg:grid-cols-12">
         <div className="relative h-[28rem] sm:h-[34rem] lg:col-span-6 lg:h-[40rem]">
           <Parallax speed={40} className="absolute left-0 top-0 w-[58%]">
-            <PhotoCard index={2} tilt="-rotate-6" />
+            <PhotoCard image={photos.group} tilt="-rotate-6" />
           </Parallax>
           <Parallax speed={-40} className="absolute bottom-0 right-0 w-[52%]">
-            <PhotoCard index={1} tilt="rotate-5" />
+            <PhotoCard image={photos.pitch} tilt="rotate-5" />
           </Parallax>
         </div>
 

@@ -32,8 +32,7 @@ export const site = {
   ],
 
   contact: {
-    // PLACEHOLDER — replace with the official E-Cell REC email address.
-    email: "ecell@example.com",
+    email: "e-cell@raghuenggcollege.in",
   },
 
   location: {
@@ -44,16 +43,15 @@ export const site = {
       "https://www.google.com/maps/search/?api=1&query=Raghu%20Engineering%20College%20Visakhapatnam",
   },
 
-  // PLACEHOLDER — set each `url` once the official handles are confirmed.
   socials: [
-    { platform: "instagram", label: "Instagram", url: null },
-    { platform: "linkedin", label: "LinkedIn", url: null },
-    { platform: "x", label: "X (Twitter)", url: null },
-    { platform: "youtube", label: "YouTube", url: null },
+    { platform: "instagram", label: "Instagram", url: "https://www.instagram.com/ecell_.rec/" },
+    { platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/e-cell-rec-56b265327/" },
+    { platform: "whatsapp", label: "WhatsApp community", url: "https://chat.whatsapp.com/LFqlwMIgQhj6Fw6NrJS8lj" },
   ] satisfies SocialLink[],
 
-  /** Primary call to action used across the site. */
-  joinHref: "/contact#join",
+  /** Primary call to action used across the site: the membership form. */
+  joinHref:
+    "https://docs.google.com/forms/d/e/1FAIpQLScREEcbO9Pa79KS1HM_pZrzGdckktvsbKiGKPTII-K_1ztS0w/viewform?usp=dialog",
 } as const;
 
 /** Builds a mailto link with an optional pre-filled subject. */
