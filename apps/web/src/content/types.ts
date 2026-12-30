@@ -66,7 +66,8 @@ export type EventItem = {
   id: string;
   title: string;
   category: string;
-  status: EventStatus;
+  /** Only for events without a `date`; dated events work it out themselves. */
+  status?: EventStatus;
   /** ISO date (YYYY-MM-DD). Leave `undefined` until the date is confirmed. */
   date?: string;
   /** Shown when `date` is missing, e.g. "Date TBA". */

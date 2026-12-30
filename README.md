@@ -114,14 +114,14 @@ Put images in `apps/web/public/images/...`. They're optimized automatically by `
 
 ### Adding a real event
 
-In `content/events.ts`, set `date: "2027-01-15"` (ISO format), `status: "upcoming"` or `"past"`, add an optional `registrationUrl`, and remove `isSample`.
+In `content/events.ts`, set `date: "2027-01-15"` (ISO format), add an optional `registrationUrl`, and remove `isSample`. Events move from Upcoming to Past by themselves the day after their date.
 
 ## ⚠️ Placeholder content to replace before launch
 
 The site deliberately avoids inventing official details. These are placeholders:
 
 - **Eureka 2026:** there are no photographs yet.
-- **Upcoming events:** Build & Deploy (2 January 2027) still needs its venue. After it runs, set its `status` to `"past"`.
+- **Upcoming events:** Build & Deploy (2 January 2027) still needs its venue.
 - **LinkedIn:** add each member's profile under `socials` in `members.ts`. Still missing: Sai Pawan, Sashank Rambarki, Dr. G. Kiran Kumar, Raghu Kalidindi and Rama Devi Kalidindi.
 - **About copy:** draft text, to be reviewed by E-Cell REC
 - **Address:** verify the college address in `site.ts`
@@ -158,3 +158,5 @@ Design tokens are defined once in `apps/web/src/app/globals.css` (`@theme`).
 ## Deployment
 
 The site works on any Next.js host (e.g. Vercel). Set the project root to `apps/web`, or keep the repo root and use `pnpm build`.
+
+Set `NEXT_PUBLIC_SITE_URL` to the site's public address (e.g. `https://example.org`) so link previews and `sitemap.xml` point to the right place. The preview image is `apps/web/src/app/opengraph-image.png`.

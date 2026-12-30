@@ -4,10 +4,11 @@ import { Reveal } from "@/components/motion/Reveal";
 import { TextLink } from "@/components/ui/ButtonLink";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { formatEventDate, pastEvents, upcomingEvents } from "@/content/events";
+import { formatEventDate, splitEvents } from "@/content/events";
 
 /** Upcoming events when there are any; otherwise the most recent ones. */
 export function EventsHighlight() {
+  const { upcomingEvents, pastEvents } = splitEvents();
   const showingUpcoming = upcomingEvents.length > 0;
   const list = (showingUpcoming ? upcomingEvents : pastEvents).slice(0, 3);
   if (list.length === 0) return null;

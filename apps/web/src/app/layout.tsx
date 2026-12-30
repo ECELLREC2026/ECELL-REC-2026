@@ -5,7 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { site } from "@/content/site";
+import { site, siteUrl } from "@/content/site";
 import "./globals.css";
 
 const display = Barlow_Condensed({
@@ -22,6 +22,7 @@ const body = Inter_Tight({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${site.name} — ${site.fullName}`,
     template: `%s — ${site.name}`,

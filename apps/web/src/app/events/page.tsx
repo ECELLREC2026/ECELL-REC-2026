@@ -4,7 +4,7 @@ import { PastEvent } from "@/components/events/PastEvent";
 import { PageHero } from "@/components/layout/PageHero";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { TextLink } from "@/components/ui/ButtonLink";
-import { pastEvents, upcomingEvents } from "@/content/events";
+import { splitEvents } from "@/content/events";
 
 export const metadata: Metadata = {
   title: "Events",
@@ -12,7 +12,12 @@ export const metadata: Metadata = {
     "Events at Raghu Engineering College for student entrepreneurs, including Build & Deploy, Ideathon 5.0, Brand Your Startup and Eureka! Road to Enterprise 2026.",
 };
 
+/** Rebuilt hourly at most, so finished events move to Past by themselves. */
+export const revalidate = 3600;
+
 export default function EventsPage() {
+  const { upcomingEvents, pastEvents } = splitEvents();
+
   return (
     <>
       <PageHero

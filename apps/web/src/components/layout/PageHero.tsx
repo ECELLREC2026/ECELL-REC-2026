@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
-import { Reveal } from "@/components/motion/Reveal";
 import { Parallax } from "@/components/motion/Parallax";
 
 type PageHeroProps = {
@@ -22,12 +21,13 @@ export function PageHero({ titleLines, intro, children }: PageHeroProps) {
           </h1>
         </Parallax>
         {(intro || children) && (
-          <Reveal delay={0.2} className="mt-12 grid gap-8 md:mt-16 md:grid-cols-12">
+          // No fade: this text shows before JavaScript loads.
+          <div className="mt-12 grid gap-8 md:mt-16 md:grid-cols-12">
             <div className="md:col-span-7 md:col-start-6 lg:col-span-6 lg:col-start-7">
               {intro && <p className="text-lead text-ink-soft">{intro}</p>}
               {children && <div className="mt-8">{children}</div>}
             </div>
-          </Reveal>
+          </div>
         )}
       </div>
     </section>

@@ -1,5 +1,4 @@
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
-import { Reveal } from "@/components/motion/Reveal";
 import { Parallax } from "@/components/motion/Parallax";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Edge } from "@/components/ui/Edge";
@@ -19,13 +18,14 @@ export function Hero() {
           <SplitHeadline lines={["Ideas into", "ventures"]} />
         </h1>
 
-        <Reveal delay={0.3} className="mt-10 flex flex-col items-start gap-8 md:mt-12 md:flex-row md:items-end md:justify-between">
+        {/* No fade: this is the first text people read, so it shows before JavaScript loads. */}
+        <div className="mt-10 flex flex-col items-start gap-8 md:mt-12 md:flex-row md:items-end md:justify-between">
           <p className="max-w-md text-lead text-ink-soft">
             Workshops, founder talks, pitch nights and mentorship for REC
             students of every branch and year.
           </p>
           <ButtonLink href={site.joinHref}>Join E-Cell REC</ButtonLink>
-        </Reveal>
+        </div>
 
         {/* Stickers sit at different parallax depths. */}
         <Parallax speed={120} className="pointer-events-none absolute right-[4%] top-[16%] w-[clamp(7rem,16vw,14rem)] md:right-[8%]">

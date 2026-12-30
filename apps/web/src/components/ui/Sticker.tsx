@@ -57,11 +57,10 @@ export function Sticker({
     <motion.div style={reduced ? undefined : { rotate }} className="size-full">
       <motion.div
         whileHover={reduced ? undefined : { rotate: 24, scale: 1.06 }}
-        whileTap={{ scale: 0.96 }}
         transition={{ type: "spring", stiffness: 320, damping: 12 }}
         className="size-full"
       >
-      <svg viewBox="0 0 200 200" className="size-full drop-shadow-[0_10px_0_var(--color-ink)]">
+      <svg aria-hidden viewBox="0 0 200 200" className="size-full drop-shadow-[0_10px_0_var(--color-ink)]">
         <defs>
           <path id={`${id}-ring`} d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
         </defs>
@@ -96,7 +95,7 @@ export function Sticker({
   return (
     <div ref={ref} className={cn("aspect-square", className)}>
       {href ? (
-        <Link href={href} aria-label={ariaLabel ?? title.replace("\n", " ")} className="block size-full rounded-full">
+        <Link href={href} aria-label={ariaLabel ?? title.replace("\n", " ")} className="block size-full rounded-full transition-transform duration-200 ease-spring active:scale-[0.96]">
           {face}
         </Link>
       ) : (

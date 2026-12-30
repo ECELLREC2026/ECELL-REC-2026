@@ -4,8 +4,8 @@ import type { EventItem } from "./types";
  * Events, sourced from the official IIC event reports and the captions on
  * E-Cell REC's Instagram (@ecell_.rec).
  *
- * To add an event: set `status` ("upcoming" or "past"), an ISO `date`
- * ("2027-01-15") once confirmed, and optionally `registrationUrl`, `photos`,
+ * To add an event: set an ISO `date` ("2027-01-15") and it moves from Upcoming
+ * to Past by itself the day after. Without a date, set `status` instead. Add `registrationUrl`, `photos`,
  * `highlights` and `results`. Put photos in
  * `apps/web/public/images/events/<event-id>/`.
  *
@@ -17,7 +17,6 @@ export const events: EventItem[] = [
     id: "build-and-deploy",
     title: "Build & Deploy",
     category: "Full-day workshop",
-    status: "upcoming",
     date: "2027-01-02",
     dateLabel: "2 January 2027",
     time: "9:00 AM – 3:00 PM",
@@ -38,7 +37,6 @@ export const events: EventItem[] = [
     id: "brand-your-startup",
     title: "Brand Your Startup",
     category: "Workshop",
-    status: "past",
     date: "2026-12-01",
     dateLabel: "1 December 2026",
     time: "10:00 AM – 12:30 PM",
@@ -67,7 +65,6 @@ export const events: EventItem[] = [
     id: "ideathon-5",
     title: "Ideathon 5.0",
     category: "Ideathon",
-    status: "past",
     date: "2026-11-28",
     dateLabel: "28 November 2026",
     location: "REC Seminar Hall, Saraswati Block",
@@ -95,7 +92,6 @@ export const events: EventItem[] = [
     id: "build-pitch-win",
     title: "Build. Pitch. Win.",
     category: "Hands-on session",
-    status: "past",
     date: "2026-09-26",
     dateLabel: "26 September 2026",
     time: "10:00 AM onwards",
@@ -125,7 +121,6 @@ export const events: EventItem[] = [
     id: "upstox-session",
     title: "Upstox Session",
     category: "Webinar",
-    status: "past",
     date: "2026-08-28",
     dateLabel: "28 August 2026",
     time: "7:00 PM – 8:30 PM",
@@ -152,7 +147,6 @@ export const events: EventItem[] = [
     id: "eureka-2026",
     title: "Eureka! Road to Enterprise 2026",
     category: "Pitching competition",
-    status: "past",
     date: "2026-08-22",
     dateLabel: "22 August 2026",
     time: "08:30 AM – 04:30 PM",
@@ -185,8 +179,24 @@ export const events: EventItem[] = [
   },
 ];
 
-export const upcomingEvents = events.filter((e) => e.status === "upcoming");
-export const pastEvents = events.filter((e) => e.status === "past");
+/** An event is past once its day has ended in India; undated events use `status`. */
+function isPast(event: EventItem, now: Date) {
+  if (!event.date) return event.status === "past";
+  return now.getTime() > new Date(`${event.date}T23:59:59+05:30`).getTime();
+}
+
+/**
+ * Upcoming events (soonest first) and past events (as listed above). Call it
+ * while rendering: the pages that use it refresh hourly (`revalidate`).
+ */
+export function splitEvents(now = new Date()) {
+  return {
+    upcomingEvents: events
+      .filter((e) => !isPast(e, now))
+      .sort((a, b) => (a.date ?? "9999").localeCompare(b.date ?? "9999")),
+    pastEvents: events.filter((e) => isPast(e, now)),
+  };
+}
 
 /** Splits an event date into display parts, falling back to the label. */
 export function formatEventDate(event: EventItem) {

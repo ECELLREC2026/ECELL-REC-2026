@@ -1,6 +1,17 @@
 import type { SocialLink } from "./types";
 
 /**
+ * The site's public address, used for link previews and the sitemap. Set
+ * NEXT_PUBLIC_SITE_URL (e.g. "https://example.org") on the host; on Vercel
+ * the production domain is used if it isn't set.
+ */
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
+/**
  * Global site configuration.
  *
  * TODO (before launch): replace every value marked PLACEHOLDER with

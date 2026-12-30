@@ -6,6 +6,9 @@ import { PopBand } from "@/components/sections/home/PopBand";
 import { Story } from "@/components/sections/home/Story";
 import { Edge } from "@/components/ui/Edge";
 
+/** Rebuilt hourly at most, so "Coming up" stays current. */
+export const revalidate = 3600;
+
 export default function HomePage() {
   return (
     <>

@@ -91,7 +91,7 @@ export const faqCategories: FaqCategory[] = [
         id: "no-idea",
         question: "I want to build something but don't have an idea yet. Is that okay?",
         answer:
-          "Completely. Many founders start by joining a team or exploring problems they care about. Ideation workshops and build sprints are designed exactly for this.",
+          "Completely. Many founders start by joining a team or exploring problems they care about. Our workshops and ideathons are a good place to start.",
       },
       {
         id: "find-cofounder",

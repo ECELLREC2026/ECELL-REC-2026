@@ -51,7 +51,7 @@ export function Footer() {
       <ul className="container-x -mt-[4vw] grid grid-cols-3 gap-4 md:gap-8">
         {stickers.map((s) => (
           <li key={s.href}>
-            <Sticker href={s.href} title={s.title} ring={s.ring} tone={s.tone} spin={120} ariaLabel={s.ring} className="mx-auto w-full max-w-[14rem]" />
+            <Sticker href={s.href} title={s.title} ring={s.ring} tone={s.tone} spin={120} ariaLabel={`${s.title.replace("\n", " ")}: ${s.ring}`} className="mx-auto w-full max-w-[14rem]" />
           </li>
         ))}
       </ul>
