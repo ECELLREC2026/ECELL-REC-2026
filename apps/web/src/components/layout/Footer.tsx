@@ -13,8 +13,8 @@ const stickers = [
 ] as const;
 
 /**
- * Footer after sweet-tape.com's closing frame: the lavender page hangs into
- * a violet footer, the name is set on an arc, and the main destinations are
+ * Footer after sweet-tape.com's closing frame: the grey-lilac page hangs into
+ * a near-black footer, the name is set on an arc, and the main destinations are
  * stickers along the bottom.
  */
 export function Footer() {

@@ -125,11 +125,12 @@ The site deliberately avoids inventing official details. These are placeholders:
 
 - **Email:** `ecell@example.com` in `site.ts`
 - **Social links:** all `url: null` in `site.ts` (they show as "coming soon")
-- **Members:** all entries are "To be announced" (`placeholder: true`)
+- **Members:** the two faculty coordinators are "To be announced" (`placeholder: true`)
 - **Eureka 2026:** exact date not yet published (the report says "to be inserted"). There are no photographs yet.
 - **Funding Essentials:** the report marks the title, date (29 Aug 2026) and speaker details as "[confirm]".
-- **Upcoming events:** none listed. Add them to `events.ts`.
-- **Photos:** initiatives and member portraits still use labelled placeholders.
+- **Upcoming events:** Build & Deploy (2 January 2027) still needs its venue. After it runs, set its `status` to `"past"`.
+- **Freshie Intro '26 and Social Media Challenge:** Instagram gives no event dates.
+- **Photos:** initiatives and faculty portraits still use labelled placeholders.
 - **About copy and initiative descriptions:** draft text, to be reviewed by E-Cell REC
 - **Address:** verify the college address in `site.ts`
 
@@ -137,8 +138,8 @@ The site deliberately avoids inventing official details. These are placeholders:
 
 Design tokens are defined once in `apps/web/src/app/globals.css` (`@theme`).
 
-- **Direction: soft ultraviolet, sticker-pop** (after sweet-tape.com). Flat, full-bleed colour sections that meet on curved edges (`Edge`: arch, dip, hang, wave); giant condensed capitals; round stickers (`Sticker`) and tilted, taped photo cards; smooth inertial scrolling (`SmoothScroll`).
-- **Colors (OKLCH, hue ≈ 292–300):** `paper` lavender (the page), `sand` cream lilac (cards, alternate sections), `stone`, `line`, `charcoal` deep violet (bands, footer), `orchid` and `periwinkle` (pop band, stickers); text `ink`, `ink-soft`, `muted`; `accent` for links/buttons with `on-accent`. `.on-dark` lightens text and accent for violet bands. Every text pair is WCAG AA or better; don't put `muted` on orchid. Never use opacity modifiers.
+- **Direction: smoke & violet, sticker-pop** (after sweet-tape.com). Flat, full-bleed colour sections that meet on curved edges (`Edge`: arch, dip, hang, wave); giant condensed capitals; round stickers (`Sticker`) and tilted, taped photo cards; smooth inertial scrolling (`SmoothScroll`).
+- **Colors (OKLCH, hue ≈ 290–300):** `paper` grey-lilac (the page), `sand` near-white (cards, alternate sections), `stone`, `line`, `charcoal` near-black (bands, footer), `orchid` light violet and `periwinkle` pale violet (pop band, stickers); text `ink`, `ink-soft`, `muted`; `accent` for links/buttons with `on-accent`. `.on-dark` lightens text and accent for the dark bands. Every text pair is WCAG AA or better; don't put `muted` on orchid. Never use opacity modifiers.
 - **Type:** Barlow Condensed 800 in capitals for page and section titles (`text-giant`, `text-mega`, `text-display`, `text-title`), tight leading, never negative tracking. Inter Tight, sentence case, for everything else, including subtitles.
 - **Radii:** square or 2–4px (`rounded-xs`, `rounded-sm`). No pills or squircles.
 - **Spacing:** a strict 4px grid. Use whole Tailwind steps only (`p-4` = 16px), never half steps such as `p-1.5`.
@@ -147,11 +148,11 @@ Design tokens are defined once in `apps/web/src/app/globals.css` (`@theme`).
 ### Design rules
 
 - Violet is the accent: buttons, the active nav marker, links and focus rings. Hovers use a small springy overshoot (`ease-spring`).
-- Team portraits: 4:5, at least 800×1000px, head and shoulders. They're shown as taped, tilted cards, violet-tinted, that straighten and turn full colour on hover; missing photos show initials on deep violet.
+- Team portraits: 4:5, at least 800×1000px, head and shoulders. They're shown as taped, tilted cards, violet-tinted, that straighten and turn full colour on hover; missing photos show initials on near-black.
 - Avoid: eyebrows, ALL-CAPS labels, tags and pills, gradients, dithering, ASCII art, section numbering, periods at the end of titles, bordered containers, decorative dividers (rules only for table rows and FAQ rows), heavy italics, mono fonts, Instrument Serif.
 - Keep copy short; don't repeat what a heading already says.
 - Use one primary button per section. Secondary actions are underlined text links.
-- Home sequence: lavender hero → violet story collage → orchid wave ticker (`WaveMarquee`) → pinned sideways run of "To ideate / learn / pitch / build" (`Programs`) → events → gallery → closing call to action → violet footer with the name on an arc and sticker links.
+- Home sequence: grey-lilac hero → near-black story collage → light violet wave ticker (`WaveMarquee`) → pinned sideways run of "To ideate / learn / pitch / build" (`Programs`) → events → gallery → closing call to action → near-black footer with the name on an arc and sticker links.
 - Parallax: photos drift inside their frames (`MediaFrame`, on by default; pass `parallax={false}` to opt out) and headings move at their own speed (`<Parallax speed={n}>`). Transform-only, so no layout shift.
 - Motion uses springs so it can be interrupted mid-way. Menus grow from the control that opened them; gallery photos and nav/filter markers use shared-element (`layoutId`) transitions; lists stagger in. Reduced-motion users get fades only.
 - Never add statistics, testimonials or achievements that aren't verified.

@@ -7,8 +7,8 @@ import { Sticker } from "@/components/ui/Sticker";
 import { site } from "@/content/site";
 
 /**
- * Full-height lavender opener: giant condensed capitals, stickers drifting
- * at different depths, and an arched seam into the violet story band.
+ * Full-height grey-lilac opener: giant condensed capitals, stickers drifting
+ * at different depths, and an arched seam into the near-black story band.
  */
 export function Hero() {
   return (

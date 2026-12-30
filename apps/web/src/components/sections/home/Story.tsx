@@ -25,7 +25,7 @@ function PhotoCard({ index, className, tilt }: { index: number; className?: stri
 }
 
 /**
- * Deep violet band: a collage of session photos beside one big block of
+ * Near-black band: a collage of session photos beside one big block of
  * condensed copy, then a wave seam into the orchid band.
  */
 export function Story() {

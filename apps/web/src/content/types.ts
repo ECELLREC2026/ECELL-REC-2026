@@ -40,7 +40,7 @@ export type MemberGroupId = "faculty" | "leadership" | "core";
 export type MemberGroup = {
   id: MemberGroupId;
   title: string;
-  description: string;
+  description?: string;
 };
 
 export type Member = {
@@ -48,6 +48,8 @@ export type Member = {
   name: string;
   role: string;
   group: MemberGroupId;
+  /** One line on what they do. */
+  bio?: string;
   image?: ImageAsset;
   socials?: SocialLink[];
   /** Marks placeholder entries so they are easy to find and replace. */
@@ -90,10 +92,10 @@ export type EventItem = {
   date?: string;
   /** Shown when `date` is missing, e.g. "Date TBA". */
   dateLabel: string;
-  location: string;
+  location?: string;
   summary: string;
   /** Who the event is for, e.g. "Open to all REC students". */
-  audience: string;
+  audience?: string;
   tone: Tone;
   image?: ImageAsset;
   /** External registration link (form, Unstop, etc.). */

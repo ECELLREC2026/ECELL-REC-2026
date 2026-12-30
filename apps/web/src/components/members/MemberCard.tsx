@@ -15,10 +15,10 @@ function initials(member: Member) {
 }
 
 /**
- * Portrait, name, role and optional social links.
+ * Portrait, name, role, one-line bio and optional social links.
  * Portraits are tinted violet and return to full colour on hover or focus,
  * so photos taken anywhere still look like one set. Without a photo the
- * frame shows initials on deep violet, in the same 4:5 box.
+ * frame shows initials on near-black, in the same 4:5 box.
  */
 export function MemberCard({ member, index }: { member: Member; index: number }) {
   const socials = member.socials?.filter((s) => s.url) ?? [];
@@ -38,14 +38,16 @@ export function MemberCard({ member, index }: { member: Member; index: number })
           alt={member.image?.alt ?? `Portrait to be added for the ${member.role}`}
           tone="dark"
           tint
+          parallax={false}
           monogram={member.image ? undefined : initials(member)}
           label="Portrait to be added"
           className="aspect-[4/5] rounded-card"
-          sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 100vw"
+          sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 50vw"
         />
       </div>
       <h3 className="mt-6 text-heading">{member.name}</h3>
-      <p className="text-muted">{member.role}</p>
+      <p className="text-accent">{member.role}</p>
+      {member.bio && <p className="mt-2 text-sm text-ink-soft">{member.bio}</p>}
       {socials.length > 0 && (
         <ul className="mt-1 flex flex-wrap gap-x-4 text-sm">
           {socials.map((s) => (

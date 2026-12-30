@@ -20,8 +20,8 @@ export default function MembersPage() {
       >
         {hasPlaceholders && (
           <p className="text-muted">
-            The official team hasn&apos;t been announced yet. The profiles below
-            show the roles and will be updated with names and photos.
+            The faculty coordinators haven&apos;t been announced yet. Their names
+            and photos will be added here.
           </p>
         )}
       </PageHero>
@@ -36,16 +36,12 @@ export default function MembersPage() {
               aria-labelledby={`group-${group.id}`}
               className="py-16 md:py-24"
             >
-              <div className="container-x grid gap-12 lg:grid-cols-12">
-                <div className="lg:col-span-3">
-                  <div className="lg:sticky lg:top-32">
-                    <h2 id={`group-${group.id}`} className="text-heading font-medium">
-                      {group.title}
-                    </h2>
-                    <p className="mt-2 max-w-xs text-muted">{group.description}</p>
-                  </div>
-                </div>
-                <ul className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-8 lg:col-span-9 xl:grid-cols-3">
+              <div className="container-x">
+                <h2 id={`group-${group.id}`} className="text-title font-extrabold uppercase">
+                  {group.title}
+                </h2>
+                {group.description && <p className="mt-4 text-lead text-ink-soft">{group.description}</p>}
+                <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-4">
                   {groupMembers.map((m, i) => (
                     <li key={m.id}>
                       <MemberCard member={m} index={i} />

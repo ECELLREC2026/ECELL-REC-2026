@@ -55,6 +55,24 @@ export const gallery: GalleryItem[] = [
     tone: "mid",
     image: { src: "/images/events/funding-essentials/group-photo-3.jpg", alt: "Another group photo of the attendees after the session" },
   },
+  {
+    id: "symposium-welcome",
+    title: "Welcoming our guest",
+    category: "Entrepreneurship symposium",
+    alt: "E-Cell REC members in E-Cell jackets on stage, welcoming a guest with a bouquet at an entrepreneurship symposium",
+    aspect: "landscape",
+    tone: "mid",
+    image: { src: "/images/gallery/symposium-welcome.jpg", alt: "E-Cell REC members in E-Cell jackets on stage, welcoming a guest with a bouquet at an entrepreneurship symposium" },
+  },
+  {
+    id: "team-group-photo",
+    title: "With participants and guests",
+    category: "Team",
+    alt: "Students, faculty and guests posing together on stage in front of purple and white balloons",
+    aspect: "landscape",
+    tone: "mid",
+    image: { src: "/images/gallery/team-group-photo.jpg", alt: "Students, faculty and guests posing together on stage in front of purple and white balloons" },
+  },
 ];
 
 /** Filter categories, in the order they first appear. */

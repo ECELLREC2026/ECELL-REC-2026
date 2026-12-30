@@ -1,13 +1,12 @@
 @import "tailwindcss";
-@import "./themes.css";
 
 /* ------------------------------------------------------------------
-   Design tokens — E-Cell REC · soft ultraviolet, sticker-pop
+   Design tokens — E-Cell REC · smoke & violet, sticker-pop
    Direction (after sweet-tape.com): flat, full-bleed colour sections that
    meet on curved edges; giant condensed capitals; circular stickers and
    tilted photo cards; smooth, inertial scrolling.
-   Palette is tonal purple: lavender pages, deep violet bands and type,
-   orchid for one band and sticker pops. OKLCH; every text pair ≥ AA.
+   Palette is neutral: grey-lilac pages, near-black bands and type,
+   violet for accents, one band and sticker pops. OKLCH; every text pair ≥ AA.
    Use named tokens, never opacity modifiers.
    Spacing follows Tailwind's 4px scale — whole steps only.
    ------------------------------------------------------------------ */
@@ -19,23 +18,23 @@
 
 @theme {
   /* Surfaces */
-  --color-paper: oklch(0.86 0.09 300); /* lavender — the page */
-  --color-sand: oklch(0.965 0.02 300); /* cream lilac — cards, alt sections */
-  --color-stone: oklch(0.79 0.1 300); /* placeholders, hovers */
-  --color-line: oklch(0.72 0.1 300); /* the rare rule */
-  --color-charcoal: oklch(0.3 0.13 292); /* deep violet band */
-  --color-orchid: oklch(0.76 0.13 340); /* pop band, stickers */
-  --color-periwinkle: oklch(0.78 0.1 268); /* stickers */
+  --color-paper: oklch(0.92 0.012 300); /* grey-lilac — the page */
+  --color-sand: oklch(0.985 0.004 300); /* near-white — cards, alt sections */
+  --color-stone: oklch(0.86 0.016 300); /* placeholders, hovers */
+  --color-line: oklch(0.76 0.02 300); /* the rare rule */
+  --color-charcoal: oklch(0.14 0.01 300); /* near-black band */
+  --color-orchid: oklch(0.8 0.09 300); /* light violet — pop band, stickers */
+  --color-periwinkle: oklch(0.9 0.03 290); /* stickers */
 
   /* Text */
-  --color-ink: oklch(0.27 0.12 292); /* deep violet: type, buttons */
-  --color-ink-soft: oklch(0.34 0.11 292);
-  --color-muted: oklch(0.42 0.09 292); /* AA on lavender, cream and orchid */
+  --color-ink: oklch(0.16 0.012 300); /* near-black: type */
+  --color-ink-soft: oklch(0.28 0.015 300);
+  --color-muted: oklch(0.41 0.02 300); /* AA on paper and sand */
 
   /* Accent: links, markers, focus */
-  --color-accent: oklch(0.42 0.19 293);
-  --color-on-accent: oklch(0.965 0.02 300);
-  --color-onyx: oklch(0.27 0.12 292); /* fixed deep tone, never flipped */
+  --color-accent: oklch(0.4 0.17 300);
+  --color-on-accent: oklch(0.985 0.004 300);
+  --color-onyx: oklch(0.16 0.012 300); /* fixed deep tone, never flipped */
 
   /* Type: condensed display set huge with tight leading; tracking never negative. */
   --text-sm: 0.875rem;
@@ -143,11 +142,11 @@
   /* Deep bands (bg-ink / bg-charcoal): light text, lighter accent.
      `text-paper` already reads light on them. */
   .on-dark {
-    --color-muted: oklch(0.84 0.07 300);
-    --color-ink-soft: oklch(0.9 0.05 300);
-    --color-line: oklch(0.42 0.12 292);
-    --color-accent: oklch(0.86 0.09 300);
-    --color-on-accent: oklch(0.27 0.12 292);
+    --color-muted: oklch(0.78 0.015 300);
+    --color-ink-soft: oklch(0.88 0.01 300);
+    --color-line: oklch(0.33 0.015 300);
+    --color-accent: oklch(0.84 0.08 300);
+    --color-on-accent: oklch(0.14 0.01 300);
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -6,26 +6,22 @@ import type { Member, MemberGroup } from "./types";
 export const memberGroups: MemberGroup[] = [
   {
     id: "faculty",
-    title: "Faculty Coordinators",
-    description:
-      "Guiding the cell with institutional support, mentorship and perspective.",
+    title: "Faculty",
+    description: "Guiding the cell and connecting it with the college and IIC.",
   },
   {
     id: "leadership",
     title: "Leadership",
-    description:
-      "Setting direction, building partnerships and keeping the cell moving.",
+    description: "Core team 2026–27",
   },
   {
     id: "core",
-    title: "Core Team",
-    description:
-      "The leads who run each vertical, from events and design to outreach and tech.",
+    title: "Core team",
   },
 ];
 
 /**
- * PLACEHOLDER profiles. The official team has not been announced yet.
+ * Student team for 2026–27. The faculty coordinators are still PLACEHOLDERS.
  *
  * To add a real member:
  *  1. Put their photo in `apps/web/public/images/members/`. Keep the set
@@ -42,17 +38,77 @@ export const members: Member[] = [
   { id: "faculty-1", name: "To be announced", role: "Faculty Coordinator", group: "faculty", placeholder: true },
   { id: "faculty-2", name: "To be announced", role: "Faculty Coordinator", group: "faculty", placeholder: true },
 
-  { id: "lead-1", name: "To be announced", role: "President", group: "leadership", placeholder: true },
-  { id: "lead-2", name: "To be announced", role: "Vice President", group: "leadership", placeholder: true },
-  { id: "lead-3", name: "To be announced", role: "General Secretary", group: "leadership", placeholder: true },
-  { id: "lead-4", name: "To be announced", role: "Treasurer", group: "leadership", placeholder: true },
+  {
+    id: "sai-pawan",
+    name: "Sai Pawan",
+    role: "President",
+    group: "leadership",
+    bio: "Leading the ecosystem, enabling ideas and creating opportunities for every aspiring entrepreneur at REC.",
+    image: { src: "/images/members/sai-pawan.jpg", alt: "Portrait of Sai Pawan" },
+  },
+  {
+    id: "shazia-sadaf",
+    name: "Shazia Sadaf",
+    role: "Vice President",
+    group: "leadership",
+    bio: "Turning ideas into initiatives so every student finds the right platform to grow.",
+    image: { src: "/images/members/shazia-sadaf.jpg", alt: "Portrait of Shazia Sadaf" },
+  },
 
-  { id: "core-1", name: "To be announced", role: "Events Lead", group: "core", placeholder: true },
-  { id: "core-2", name: "To be announced", role: "Design Lead", group: "core", placeholder: true },
-  { id: "core-3", name: "To be announced", role: "Marketing Lead", group: "core", placeholder: true },
-  { id: "core-4", name: "To be announced", role: "Technology Lead", group: "core", placeholder: true },
-  { id: "core-5", name: "To be announced", role: "Outreach Lead", group: "core", placeholder: true },
-  { id: "core-6", name: "To be announced", role: "Content Lead", group: "core", placeholder: true },
-  { id: "core-7", name: "To be announced", role: "Operations Lead", group: "core", placeholder: true },
-  { id: "core-8", name: "To be announced", role: "Partnerships Lead", group: "core", placeholder: true },
+  {
+    id: "uthara-jampana",
+    name: "Uthara Jampana",
+    role: "Events & Public Relations Lead",
+    group: "core",
+    bio: "Creating experiences and connections that bring the REC entrepreneurial community together.",
+    image: { src: "/images/members/uthara-jampana.jpg", alt: "Portrait of Uthara Jampana" },
+  },
+  {
+    id: "manohar",
+    name: "Manohar",
+    role: "Growth & Initiatives Lead",
+    group: "core",
+    bio: "Connecting people, ideas and initiatives, and driving the reach of our programs.",
+    image: { src: "/images/members/manohar.jpg", alt: "Portrait of Manohar" },
+  },
+  {
+    id: "samuel",
+    name: "Samuel",
+    role: "Research & Insights Lead",
+    group: "core",
+    bio: "Helping students understand startups, schemes and the entrepreneurial ecosystem.",
+    image: { src: "/images/members/samuel.jpg", alt: "Portrait of Samuel" },
+  },
+  {
+    id: "rahul-patnaik",
+    name: "Rahul Patnaik",
+    role: "Technology & Web Lead",
+    group: "core",
+    bio: "Building the digital infrastructure that keeps E-Cell REC connected and accessible.",
+    image: { src: "/images/members/rahul-patnaik.jpg", alt: "Portrait of Rahul Patnaik" },
+  },
+  {
+    id: "bavana-sruthi",
+    name: "Bavana Sruthi",
+    role: "Web Experience & Design Lead",
+    group: "core",
+    bio: "Shaping how students experience E-Cell online through thoughtful, usable design.",
+    image: { src: "/images/members/bavana-sruthi.jpg", alt: "Portrait of Bavana Sruthi" },
+  },
+  {
+    id: "sashank-rambarki",
+    name: "Sashank Rambarki",
+    role: "Creative Design Lead",
+    group: "core",
+    bio: "Turning ideas and stories into visuals that make the E-Cell REC brand stand out.",
+    image: { src: "/images/members/sashank-rambarki.jpg", alt: "Portrait of Sashank Rambarki" },
+  },
+  {
+    id: "abishai",
+    name: "Abishai",
+    role: "Motion & Visual Media Lead",
+    group: "core",
+    bio: "Bringing our biggest moments to life through motion, animation and storytelling.",
+    image: { src: "/images/members/abishai.jpg", alt: "Portrait of Abishai" },
+  },
 ];

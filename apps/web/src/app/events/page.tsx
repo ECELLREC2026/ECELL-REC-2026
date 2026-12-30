@@ -40,7 +40,7 @@ export default function EventsPage() {
           {upcomingEvents.length > 0 ? (
             <ul className="mt-12 grid gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
               {upcomingEvents.map((event, i) => (
-                <li key={event.id}>
+                <li key={event.id} id={event.id} className="scroll-mt-24">
                   <EventCard event={event} index={i} />
                 </li>
               ))}

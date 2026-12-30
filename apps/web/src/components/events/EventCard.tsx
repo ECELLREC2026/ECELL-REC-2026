@@ -25,11 +25,18 @@ export function EventCard({ event, index = 0 }: { event: EventItem; index?: numb
       <p className="mt-2 text-ink-soft">{event.summary}</p>
       <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 pt-4 text-sm">
         <dt className="text-muted">When</dt>
-        <dd>{date.full}</dd>
+        <dd>
+          {date.full}
+          {event.time && `, ${event.time}`}
+        </dd>
         <dt className="text-muted">Where</dt>
-        <dd>{event.location}</dd>
-        <dt className="text-muted">Who</dt>
-        <dd>{event.audience}</dd>
+        <dd>{event.location ?? "Venue to be announced"}</dd>
+        {event.audience && (
+          <>
+            <dt className="text-muted">Who</dt>
+            <dd>{event.audience}</dd>
+          </>
+        )}
       </dl>
       <div className="mt-auto pt-8">
         <ButtonLink
