@@ -24,7 +24,7 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <div className={cn("grid gap-8 lg:grid-cols-12 lg:items-end", className)}>
-      <Parallax speed={24} className="lg:col-span-7">
+      <Parallax speed={24} className="max-md:transform-none! lg:col-span-7">
         <Reveal>
           <h2 id={id} className="max-w-[18ch] text-title font-extrabold uppercase">
             {title}

@@ -63,6 +63,13 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/* Phones, upright or sideways. */
+@custom-variant phone {
+  @media (width < 48rem), ((pointer: coarse) and (height < 30rem)) {
+    @slot;
+  }
+}
+
 /* Page container: 16 / 32 / 48px gutters, never inside the device's
    safe area (notches, rounded corners, home indicator). */
 @utility container-x {

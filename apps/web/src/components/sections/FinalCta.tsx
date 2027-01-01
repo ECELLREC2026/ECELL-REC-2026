@@ -22,7 +22,7 @@ export function FinalCta({
   return (
     <section className="overflow-clip bg-paper text-ink">
       <div className="container-x grid gap-8 pb-8 pt-20 md:pt-32 lg:grid-cols-12 lg:items-end">
-        <Parallax speed={-30} className="lg:col-span-7">
+        <Parallax speed={-30} className="max-md:transform-none! lg:col-span-7">
           <Reveal>
             <h2 className="max-w-[14ch] text-display font-extrabold uppercase">{title}</h2>
           </Reveal>

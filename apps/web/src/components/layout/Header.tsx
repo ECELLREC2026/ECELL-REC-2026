@@ -143,7 +143,7 @@ export function Header() {
             className="fixed inset-x-0 bottom-0 top-[calc(4rem+env(safe-area-inset-top))] flex flex-col overflow-y-auto overscroll-contain bg-paper pb-[env(safe-area-inset-bottom)] md:top-[calc(5rem+env(safe-area-inset-top))] lg:hidden"
           >
             <nav aria-label="Mobile" className="container-x flex-1 pt-4">
-              <ul>
+              <ul className="[@media(max-height:30rem)]:grid [@media(max-height:30rem)]:grid-cols-2 [@media(max-height:30rem)]:gap-x-8">
                 {mainNav.map((item, i) => {
                   const active = isActive(pathname, item.href);
                   return (
@@ -158,7 +158,7 @@ export function Header() {
                         onClick={close}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "flex items-center justify-between py-4 font-display text-[2rem] font-medium leading-tight",
+                          "flex items-center justify-between py-4 font-display [@media(max-height:42rem)]:py-2 text-[2rem] font-medium leading-tight",
                           active ? "text-accent" : "text-ink",
                         )}
                       >
@@ -170,7 +170,7 @@ export function Header() {
                 })}
               </ul>
             </nav>
-            <div className="container-x py-8">
+            <div className="container-x py-8 [@media(max-height:42rem)]:py-4">
               <ButtonLink href={site.joinHref} onClick={close}>
                 Join E-Cell
               </ButtonLink>

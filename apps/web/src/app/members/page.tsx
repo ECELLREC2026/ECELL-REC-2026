@@ -34,8 +34,8 @@ export default function MembersPage() {
                 {group.description && <p className="mt-4 text-lead text-ink-soft">{group.description}</p>}
                 <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-4">
                   {groupMembers.map((m, i) => (
-                    <li key={m.id}>
-                      <MemberCard member={m} index={i} />
+                    <li key={m.id} className="max-sm:last:odd:col-span-2">
+                      <MemberCard member={m} index={i} wideOnPhone={i === groupMembers.length - 1 && i % 2 === 0} />
                     </li>
                   ))}
                 </ul>

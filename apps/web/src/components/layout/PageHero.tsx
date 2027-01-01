@@ -15,7 +15,7 @@ export function PageHero({ titleLines, intro, children }: PageHeroProps) {
   return (
     <section className="bg-paper">
       <div className="container-x pb-16 pt-32 md:pb-24 md:pt-48">
-        <Parallax speed={-20}>
+        <Parallax speed={-20} className="max-md:transform-none!">
           <h1 className="text-display font-extrabold uppercase">
             <SplitHeadline lines={titleLines} />
           </h1>

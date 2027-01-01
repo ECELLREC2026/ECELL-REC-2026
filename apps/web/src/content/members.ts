@@ -70,17 +70,9 @@ export const members: Member[] = [
   },
 
   {
-    id: "sai-pawan",
-    name: "Sai Pawan",
-    role: "President",
-    group: "core",
-    bio: "Leading the ecosystem, enabling ideas and creating opportunities for every aspiring entrepreneur at REC.",
-    image: { src: "/images/members/sai-pawan.jpg", alt: "Portrait of Sai Pawan" },
-  },
-  {
     id: "shazia-sadaf",
     name: "Shazia Sadaf",
-    role: "Vice President",
+    role: "President",
     group: "core",
     bio: "Turning ideas into initiatives so every student finds the right platform to grow.",
     image: { src: "/images/members/shazia-sadaf.jpg", alt: "Portrait of Shazia Sadaf" },

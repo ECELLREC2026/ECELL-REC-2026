@@ -20,12 +20,21 @@ function initials(member: Member) {
  * so photos taken anywhere still look like one set. Without a photo the
  * frame shows initials on near-black, in the same 4:5 box.
  */
-export function MemberCard({ member, index }: { member: Member; index: number }) {
+export function MemberCard({
+  member,
+  index,
+  wideOnPhone,
+}: {
+  member: Member;
+  index: number;
+  /** Alone on its row in the two-column phone grid: text sits beside the photo. */
+  wideOnPhone?: boolean;
+}) {
   const linkedin = member.socials?.find((s) => s.platform === "linkedin")?.url;
   const socials = member.socials?.filter((s) => s.url && s.platform !== "linkedin") ?? [];
 
   return (
-    <Reveal as="article" delay={(index % 3) * 0.05} className="group">
+    <Reveal as="article" delay={(index % 3) * 0.05} className={cn("group", wideOnPhone && "max-sm:grid max-sm:grid-cols-2 max-sm:items-center max-sm:gap-x-4")}>
       {/* Collage card: taped on, slightly tilted, straightens on hover/focus. */}
       <div
         className={cn(
@@ -59,7 +68,8 @@ export function MemberCard({ member, index }: { member: Member; index: number })
           </a>
         )}
       </div>
-      <h3 className="mt-6 text-heading">{member.name}</h3>
+      <div className={cn("mt-6", wideOnPhone && "max-sm:mt-0")}>
+      <h3 className="text-heading">{member.name}</h3>
       <p className="text-accent">{member.role}</p>
       {member.bio && <p className="mt-2 text-sm text-ink-soft">{member.bio}</p>}
       {socials.length > 0 && (
@@ -79,6 +89,7 @@ export function MemberCard({ member, index }: { member: Member; index: number })
           ))}
         </ul>
       )}
+      </div>
     </Reveal>
   );
 }

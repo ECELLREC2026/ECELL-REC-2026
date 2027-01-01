@@ -20,7 +20,8 @@ type MediaFrameProps = {
   /**
    * Violet tint: the photo is shown in the site's hue and returns to full
    * colour when an ancestor with `group` is hovered or focused. Keeps photos
-   * from different phones and lighting looking like one set.
+   * from different phones and lighting looking like one set. On phones, which
+   * have no hover, photos are always in full colour.
    */
   tint?: boolean;
   /** Show the whole photo, uncropped, below the lg breakpoint (the gallery viewer). */
@@ -65,7 +66,7 @@ export function MediaFrame({
           containOnSmall ? "object-contain lg:object-cover" : "object-cover",
           zoomOnHover && "transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]",
           tint &&
-            "grayscale transition-[filter] duration-500 group-hover:grayscale-0 group-focus-within:grayscale-0",
+            "grayscale phone:grayscale-0 transition-[filter] duration-500 group-hover:grayscale-0 group-focus-within:grayscale-0",
         )}
       />
     );
@@ -76,7 +77,7 @@ export function MediaFrame({
           // `color` blend keeps the photo's light and shade, swaps in our hue.
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-accent mix-blend-color transition-opacity duration-500 group-hover:opacity-0 group-focus-within:opacity-0"
+            className="pointer-events-none absolute inset-0 bg-accent phone:hidden mix-blend-color transition-opacity duration-500 group-hover:opacity-0 group-focus-within:opacity-0"
           />
         )}
       </div>

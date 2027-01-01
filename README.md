@@ -122,7 +122,7 @@ The site deliberately avoids inventing official details. These are placeholders:
 
 - **Eureka 2026:** there are no photographs yet.
 - **Upcoming events:** Build & Deploy (2 January 2027) still needs its venue.
-- **LinkedIn:** add each member's profile under `socials` in `members.ts`. Still missing: Sai Pawan, Sashank Rambarki, Dr. G. Kiran Kumar, Raghu Kalidindi and Rama Devi Kalidindi.
+- **LinkedIn:** add each member's profile under `socials` in `members.ts`. Still missing: Sashank Rambarki, Dr. G. Kiran Kumar, Raghu Kalidindi and Rama Devi Kalidindi.
 - **About copy:** draft text, to be reviewed by E-Cell REC
 - **Address:** verify the college address in `site.ts`
 
