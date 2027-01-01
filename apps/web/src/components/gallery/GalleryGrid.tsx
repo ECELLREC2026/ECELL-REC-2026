@@ -205,7 +205,7 @@ function Lightbox({
       transition={{ duration: 0.2 }}
       className="on-dark fixed inset-0 z-[60] flex flex-col bg-ink pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-paper"
     >
-      <div className="container-x flex h-16 items-center justify-between md:h-20">
+      <div className="container-x flex h-16 items-center justify-between md:h-20 [@media(max-height:30rem)]:h-12">
         <p className="text-sm text-muted">
           {index + 1} of {total}
         </p>
@@ -220,7 +220,7 @@ function Lightbox({
         </button>
       </div>
 
-      <div className="container-x flex min-h-0 flex-1 flex-col pb-6">
+      <div className="container-x flex min-h-0 flex-1 flex-col pb-6 [@media(max-height:30rem)]:pb-0">
         <figure className="flex min-h-0 flex-1 flex-col">
           {/* Shared element: the photo flies here from its grid tile. */}
           <motion.div
@@ -239,16 +239,17 @@ function Lightbox({
             className="min-h-0 w-full flex-1 rounded-sm"
             sizes="100vw"
             parallax={false}
+            containOnSmall
           />
           </motion.div>
-          <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
+          <figcaption className="mt-4 [@media(max-height:30rem)]:mt-2 flex flex-wrap items-baseline justify-between gap-2">
             <span className="font-display text-2xl font-medium">{item.title}</span>
             <span className="text-muted">{item.source ?? item.category}</span>
           </figcaption>
         </figure>
 
         {total > 1 && (
-          <div className="mt-4 flex justify-between">
+          <div className="mt-4 flex justify-between [@media(max-height:30rem)]:mt-0">
             <button type="button" onClick={prev} className="flex h-12 items-center gap-2 hover:text-accent" aria-label="Previous photo">
               <ArrowLeft aria-hidden className="size-5" /> Previous
             </button>

@@ -41,7 +41,7 @@ export function Story() {
   return (
     <section className="on-dark relative overflow-x-clip bg-charcoal text-paper">
       <div className="container-x grid items-center gap-16 py-20 md:py-32 lg:grid-cols-12">
-        <div className="relative h-[28rem] sm:h-[34rem] lg:col-span-6 lg:h-[40rem]">
+        <div className="relative h-[min(28rem,112vw)] sm:h-[34rem] lg:col-span-6 lg:h-[40rem]">
           <Parallax speed={40} className="absolute left-0 top-0 w-[58%]">
             <PhotoCard image={photos.group} tilt="-rotate-6" />
           </Parallax>

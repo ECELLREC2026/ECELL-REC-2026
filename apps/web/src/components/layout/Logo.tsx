@@ -22,7 +22,7 @@ export function Logo({
       href="/"
       onClick={onClick}
       aria-label={`${site.name} — home`}
-      className={cn("inline-flex items-center", className)}
+      className={cn("inline-flex min-h-11 items-center", className)}
     >
       {site.logo.src ? (
         <Image

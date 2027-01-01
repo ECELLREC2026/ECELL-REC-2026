@@ -99,9 +99,10 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-4">
-            <ButtonLink href={site.joinHref} className="hidden h-10 px-4 sm:inline-flex">
-              Join E-Cell
-            </ButtonLink>
+            {/* On phones this lives in the menu. */}
+            <div className="hidden sm:block">
+              <ButtonLink href={site.joinHref}>Join E-Cell</ButtonLink>
+            </div>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -139,7 +140,7 @@ export function Header() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -8 }}
             transition={{ type: "spring", stiffness: 520, damping: 42 }}
-            className="fixed inset-x-0 bottom-0 top-[calc(4rem+env(safe-area-inset-top))] flex flex-col overflow-y-auto bg-paper pb-[env(safe-area-inset-bottom)] md:top-[calc(5rem+env(safe-area-inset-top))] lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-[calc(4rem+env(safe-area-inset-top))] flex flex-col overflow-y-auto overscroll-contain bg-paper pb-[env(safe-area-inset-bottom)] md:top-[calc(5rem+env(safe-area-inset-top))] lg:hidden"
           >
             <nav aria-label="Mobile" className="container-x flex-1 pt-4">
               <ul>

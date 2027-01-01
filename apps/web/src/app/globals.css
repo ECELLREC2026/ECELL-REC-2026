@@ -40,11 +40,13 @@
   --text-sm: 0.875rem;
   --text-sm--line-height: 1.5;
   --text-sm--letter-spacing: 0.01em;
-  --text-giant: clamp(5.25rem, 17vw, 18rem);
+  /* The first value in giant and display sizes phones, so each headline line fits
+     unbroken from 320px up; giant is also capped by height for landscape phones. */
+  --text-giant: max(min(21vw, 5.25rem), min(17vw, 32svh, 18rem));
   --text-giant--line-height: 0.8;
   --text-mega: clamp(4rem, 13vw, 13rem);
   --text-mega--line-height: 0.84;
-  --text-display: clamp(3.5rem, 9vw, 9rem);
+  --text-display: max(min(11.25vw, 3.5rem), min(9vw, 9rem));
   --text-display--line-height: 0.86;
   --text-title: clamp(2.5rem, 5.6vw, 5.25rem);
   --text-title--line-height: 0.9;

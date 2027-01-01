@@ -15,7 +15,7 @@ export default function GalleryPage() {
         titleLines={["Photos from", "our sessions"]}
         intro="Photographs from Ideathon 5.0, an entrepreneurship symposium and the wider team. More will be added as they're collected."
       />
-      <section aria-label="Photo gallery" className="bg-paper pb-24 md:pb-32">
+      <section aria-label="Photo gallery" className="bg-paper pb-16 md:pb-32">
         <div className="container-x">
           <GalleryGrid items={gallery} categories={galleryCategories} />
         </div>

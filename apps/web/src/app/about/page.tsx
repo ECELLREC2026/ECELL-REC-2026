@@ -23,12 +23,12 @@ export default function AboutPage() {
         intro="E-Cell REC is the Entrepreneurship Cell of Raghu Engineering College. We organise the workshops, talks, competitions and mentorship that help students test ideas and start ventures."
       />
 
-      <section className="bg-paper py-24 md:py-32">
+      <section className="bg-paper py-16 md:py-32">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <h2 className="text-heading font-medium lg:col-span-3">Why we exist</h2>
           <div className="lg:col-span-7 lg:col-start-5">
             <Reveal>
-              <p className="text-heading font-normal">{story.lead}</p>
+              <p className="text-heading font-normal max-md:leading-tight">{story.lead}</p>
             </Reveal>
             <div className="mt-8 space-y-6 text-lg text-muted">
               {story.paragraphs.map((p, i) => (
@@ -39,20 +39,20 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-sand py-24 md:py-32">
+      <section className="bg-sand py-16 md:py-32">
         <div className="container-x grid gap-16 md:grid-cols-2 md:gap-12">
           <Reveal>
             <h2 className="text-sm font-sans font-medium text-muted">Vision</h2>
-            <p className="mt-4 text-heading font-medium">{vision}</p>
+            <p className="mt-4 text-heading font-medium max-md:leading-tight">{vision}</p>
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="text-sm font-sans font-medium text-muted">Mission</h2>
-            <p className="mt-4 text-heading font-medium">{mission}</p>
+            <p className="mt-4 text-heading font-medium max-md:leading-tight">{mission}</p>
           </Reveal>
         </div>
       </section>
 
-      <section aria-labelledby="institution-title" className="bg-paper py-24 md:py-32">
+      <section aria-labelledby="institution-title" className="bg-paper py-16 md:py-32">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <h2 id="institution-title" className="text-heading font-medium">
@@ -79,7 +79,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-paper py-24 md:py-32">
+      <section className="bg-paper py-16 md:py-32">
         <div className="container-x">
           <SectionHeader title="What entrepreneurship means to us" />
           <p className="mt-8 max-w-3xl text-lead text-ink-soft">{meaning.statement}</p>
@@ -94,7 +94,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-paper py-24 md:py-32">
+      <section className="bg-paper py-16 md:py-32">
         <div className="container-x grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <h2 className="text-title font-extrabold uppercase">Objectives</h2>
@@ -120,7 +120,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="on-dark bg-ink py-24 text-paper md:py-32">
+      <section className="on-dark bg-ink py-16 text-paper md:py-32">
         <div className="container-x">
           <SectionHeader
             title="How students progress through E-Cell"

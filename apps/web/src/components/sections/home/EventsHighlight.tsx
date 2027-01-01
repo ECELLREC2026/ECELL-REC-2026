@@ -14,7 +14,7 @@ export function EventsHighlight() {
   if (list.length === 0) return null;
 
   return (
-    <section className="bg-sand py-24 md:py-32">
+    <section className="bg-sand py-16 md:py-32">
       <div className="container-x">
         <SectionHeader
           title={showingUpcoming ? "Coming up" : "Recent events"}
@@ -26,7 +26,7 @@ export function EventsHighlight() {
           action={<TextLink href="/events">All events</TextLink>}
         />
 
-        <ul className="mt-16">
+        <ul className="mt-10 md:mt-16">
           {list.map((event, i) => {
             const date = formatEventDate(event);
             const cover = event.photos?.[0] ?? event.image;

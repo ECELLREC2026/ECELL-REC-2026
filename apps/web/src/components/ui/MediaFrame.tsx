@@ -23,6 +23,8 @@ type MediaFrameProps = {
    * from different phones and lighting looking like one set.
    */
   tint?: boolean;
+  /** Show the whole photo, uncropped, below the lg breakpoint (the gallery viewer). */
+  containOnSmall?: boolean;
   /** Short text for the placeholder, e.g. initials. Shown large. */
   monogram?: string;
 };
@@ -48,6 +50,7 @@ export function MediaFrame({
   zoomOnHover,
   parallax = true,
   tint,
+  containOnSmall,
   monogram,
 }: MediaFrameProps) {
   if (image) {
@@ -59,7 +62,7 @@ export function MediaFrame({
         sizes={sizes}
         priority={priority}
         className={cn(
-          "object-cover",
+          containOnSmall ? "object-contain lg:object-cover" : "object-cover",
           zoomOnHover && "transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]",
           tint &&
             "grayscale transition-[filter] duration-500 group-hover:grayscale-0 group-focus-within:grayscale-0",
@@ -67,7 +70,7 @@ export function MediaFrame({
       />
     );
     return (
-      <div className={cn("relative overflow-hidden bg-sand", className)}>
+      <div className={cn("relative overflow-hidden", containOnSmall ? "lg:bg-sand" : "bg-sand", className)}>
         {parallax ? <ParallaxFill>{img}</ParallaxFill> : img}
         {tint && (
           // `color` blend keeps the photo's light and shade, swaps in our hue.

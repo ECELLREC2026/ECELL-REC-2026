@@ -18,10 +18,10 @@ export default function ResourcesPage() {
         intro="Guides, books, government programs and tools we recommend. External links go to sites E-Cell REC isn't affiliated with."
       >
         <nav aria-label="Resource categories">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <ul className="flex flex-wrap gap-x-6">
             {resourceCategories.map((c) => (
               <li key={c.id}>
-                <a href={`#${c.id}`} className="underline decoration-line underline-offset-4 hover:decoration-ink">
+                <a href={`#${c.id}`} className="touch-target underline decoration-line underline-offset-4 hover:decoration-ink">
                   {c.title}
                 </a>
               </li>
@@ -30,8 +30,8 @@ export default function ResourcesPage() {
         </nav>
       </PageHero>
 
-      <div className="bg-paper pb-24 md:pb-32">
-        <div className="container-x space-y-24">
+      <div className="bg-paper pb-16 md:pb-32">
+        <div className="container-x space-y-16 md:space-y-24">
           {resourceCategories.map((c) => (
             <section
               key={c.id}

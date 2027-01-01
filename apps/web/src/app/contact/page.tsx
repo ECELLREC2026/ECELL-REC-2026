@@ -53,7 +53,7 @@ export default function ContactPage() {
             <h2 className="text-sm font-sans font-medium text-muted">Email</h2>
             <a
               href={mailto()}
-              className="mt-4 inline-block break-all font-display text-[clamp(1.75rem,4.4vw,3.5rem)] font-medium leading-tight underline decoration-line decoration-2 underline-offset-8 transition-colors hover:decoration-accent"
+              className="mt-2 inline-block break-all py-2 font-display text-[clamp(1.75rem,4.4vw,3.5rem)] font-medium leading-tight underline decoration-line decoration-2 underline-offset-8 transition-colors hover:decoration-accent"
             >
               {site.contact.email}
             </a>
@@ -80,7 +80,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section id="join" className="scroll-mt-20 bg-sand py-24 md:py-32">
+      <section id="join" className="scroll-mt-20 bg-sand py-16 md:py-32">
         <div className="container-x">
           <h2 className="max-w-[18ch] text-title font-extrabold uppercase">Ways to get involved</h2>
           <p className="mt-4 max-w-xl text-lg text-muted">

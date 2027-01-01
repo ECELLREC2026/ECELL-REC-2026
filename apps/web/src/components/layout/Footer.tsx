@@ -22,7 +22,7 @@ export function Footer() {
       <Edge shape="hang" className="-mt-px text-paper" />
 
       <nav aria-label="Footer" className="container-x mt-8">
-        <ul className="flex flex-wrap justify-between gap-x-6">
+        <ul className="grid grid-cols-2 gap-x-6 sm:flex sm:flex-wrap sm:justify-between">
           {mainNav.map((item) => (
             <li key={item.href}>
               <Link href={item.href} className="touch-target font-display text-heading uppercase hover:text-accent">

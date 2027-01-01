@@ -37,7 +37,7 @@ export default function FaqsPage() {
         </nav>
       </PageHero>
 
-      <div className="bg-paper pb-24 md:pb-32">
+      <div className="bg-paper pb-16 md:pb-32">
         <div className="container-x grid gap-16 lg:grid-cols-12">
           <div className="space-y-16 lg:col-span-8">
             {faqCategories.map((c) => (

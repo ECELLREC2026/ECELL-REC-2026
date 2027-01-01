@@ -37,7 +37,7 @@ export function ButtonLink({
   onClick,
 }: ButtonLinkProps) {
   const classes = cn(
-    "group/btn inline-flex h-12 min-w-11 items-center gap-3 rounded-sm pl-6 pr-5 text-[0.9375rem] font-medium transition-[filter,transform] duration-300 ease-spring hover:-translate-y-0.5 active:translate-y-0",
+    "group/btn inline-flex h-12 min-w-11 items-center gap-3 whitespace-nowrap rounded-sm pl-6 pr-5 text-[0.9375rem] font-medium transition-[filter,transform] duration-300 ease-spring hover:-translate-y-0.5 active:translate-y-0",
     variants[variant],
     className,
   );

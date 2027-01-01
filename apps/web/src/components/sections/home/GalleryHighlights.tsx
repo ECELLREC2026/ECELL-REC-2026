@@ -17,7 +17,7 @@ export function GalleryHighlights() {
   if (items.length === 0) return null;
 
   return (
-    <section className="bg-paper py-24 md:py-32">
+    <section className="bg-paper py-16 md:py-32">
       <div className="container-x">
         <SectionHeader
           title="From recent events"
@@ -25,7 +25,7 @@ export function GalleryHighlights() {
           action={<TextLink href="/gallery">Open the gallery</TextLink>}
         />
 
-        <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-12 md:grid-rows-[repeat(2,minmax(0,18rem))] lg:grid-rows-[repeat(2,minmax(0,20rem))]">
+        <div className="mt-10 md:mt-16 grid grid-cols-2 gap-4 md:grid-cols-12 md:grid-rows-[repeat(2,minmax(0,18rem))] lg:grid-rows-[repeat(2,minmax(0,20rem))]">
           {items.map((item, i) => (
             <Reveal key={item.id} delay={i * 0.06} className={cn("relative", layout[i])}>
               <MediaFrame

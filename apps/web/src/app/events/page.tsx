@@ -25,10 +25,10 @@ export default function EventsPage() {
         intro="Events for students who want to start something — from pitching an idea to a jury to deploying a working project."
       >
         <nav aria-label="Events on this page">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <ul className="flex flex-wrap gap-x-6">
             {pastEvents.map((e) => (
               <li key={e.id}>
-                <a href={`#${e.id}`} className="underline decoration-line underline-offset-4 hover:decoration-ink">
+                <a href={`#${e.id}`} className="touch-target underline decoration-line underline-offset-4 hover:decoration-ink">
                   {e.title}
                 </a>
               </li>
@@ -69,7 +69,7 @@ export default function EventsPage() {
           <h2 id="past-heading" className="text-title font-extrabold uppercase">
             Past events
           </h2>
-          <div className="mt-12 space-y-24">
+          <div className="mt-12 space-y-16 md:space-y-24">
             {pastEvents.map((event) => (
               <PastEvent key={event.id} event={event} />
             ))}

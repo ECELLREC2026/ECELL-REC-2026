@@ -38,13 +38,13 @@ export function PastEvent({ event }: { event: EventItem }) {
           <p className="mt-6 text-lead">{event.summary}</p>
           {event.overview && <p className="mt-4 text-lg text-muted">{event.overview}</p>}
 
-          <dl className="mt-8 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[8rem_1fr]">
+          <dl className="mt-8 grid grid-cols-[6rem_1fr] gap-x-4 gap-y-2 text-sm sm:gap-x-6 sm:grid-cols-[8rem_1fr]">
             {details
               .filter(([, v]) => v)
               .map(([label, value]) => (
                 <div key={label} className="contents">
                   <dt className="text-muted">{label}</dt>
-                  <dd className="mb-2 sm:mb-0">{value}</dd>
+                  <dd>{value}</dd>
                 </div>
               ))}
           </dl>
